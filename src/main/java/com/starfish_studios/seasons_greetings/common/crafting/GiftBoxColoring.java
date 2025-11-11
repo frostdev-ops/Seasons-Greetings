@@ -1,6 +1,8 @@
 package com.starfish_studios.seasons_greetings.common.crafting;
 
 import com.starfish_studios.seasons_greetings.common.block.GiftBoxBlock;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
@@ -14,8 +16,8 @@ import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 
 public class GiftBoxColoring extends CustomRecipe {
-    public GiftBoxColoring(CraftingBookCategory craftingBookCategory) {
-        super(craftingBookCategory);
+    public GiftBoxColoring(ResourceLocation resourceLocation, CraftingBookCategory craftingBookCategory) {
+        super(resourceLocation, craftingBookCategory);
     }
 
     public boolean matches(CraftingContainer container, Level level) {
@@ -44,7 +46,7 @@ public class GiftBoxColoring extends CustomRecipe {
         return i == 1 && j == 1;
     }
 
-    public @NotNull ItemStack assemble(CraftingContainer container) {
+    public @NotNull ItemStack assemble(CraftingContainer container, RegistryAccess registryAccess) {
         ItemStack itemStack = ItemStack.EMPTY;
         DyeItem dyeItem = (DyeItem) Items.WHITE_DYE;
 
@@ -61,7 +63,7 @@ public class GiftBoxColoring extends CustomRecipe {
         }
 
         Block block = GiftBoxBlock.getBlockByColor(dyeItem.getDyeColor());
-        return itemStack.transmuteCopy(block, 1);
+        return new ItemStack(block.asItem(), 1);
     }
 
     public boolean canCraftInDimensions(int i, int j) {

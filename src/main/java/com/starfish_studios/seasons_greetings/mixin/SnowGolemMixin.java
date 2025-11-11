@@ -195,8 +195,8 @@ public class SnowGolemMixin extends AbstractGolem {
         this.level().playSound(null, this, soundEvent, this.getSoundSource(), f, g);
     }
 
-    protected void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource damageSource, boolean bl) {
-        super.dropCustomDeathLoot(serverLevel, damageSource, bl);
+    protected void dropCustomDeathLoot(DamageSource damageSource, int i, boolean bl) {
+        super.dropCustomDeathLoot(damageSource, i, bl);
         for (EquipmentSlot equipmentSlot : EquipmentSlot.values()) {
             ItemStack itemStack = this.getItemBySlot(equipmentSlot);
             if (!itemStack.isEmpty()) {
@@ -231,7 +231,7 @@ public class SnowGolemMixin extends AbstractGolem {
         ItemStack itemStack = player.getItemInHand(interactionHand);
         InteractionResult interactionResult = super.mobInteract(player, interactionHand);
         SnowGolem snowGolem = (SnowGolem) (Object) this;
-        DyeColor dyeColor = getDyeColor(snowGolem.getItemBySlot(EquipmentSlot.BODY));
+        DyeColor dyeColor = getDyeColor(snowGolem.getItemBySlot(EquipmentSlot.CHEST));
 
         if (!itemStack.isEmpty()) {
             if (SGConfig.meltedSnowGolems) {
@@ -260,9 +260,9 @@ public class SnowGolemMixin extends AbstractGolem {
             }
 
             if (SGConfig.snowGolemsEquippable) {
-                // Body / Scarf Accessory Item Placement (BODY)
-                if (itemStack.is(ItemTags.WOOL_CARPETS) && snowGolem.getItemBySlot(EquipmentSlot.BODY).isEmpty()) {
-                    snowGolem.setItemSlot(EquipmentSlot.BODY, itemStack.copyWithCount(1));
+                // Body / Scarf Accessory Item Placement (CHEST)
+                if (itemStack.is(ItemTags.WOOL_CARPETS) && snowGolem.getItemBySlot(EquipmentSlot.CHEST).isEmpty()) {
+                    snowGolem.setItemSlot(EquipmentSlot.CHEST, itemStack.copyWithCount(1));
                     playSoundAndShrinkItem(itemStack);
                     cir.setReturnValue(InteractionResult.SUCCESS);
                     return;
@@ -321,7 +321,7 @@ public class SnowGolemMixin extends AbstractGolem {
                         cir.setReturnValue(InteractionResult.SUCCESS);
                         return;
                     } else if (dyeColor != null) {
-                        snowGolem.setItemSlot(EquipmentSlot.BODY, ItemStack.EMPTY);
+                        snowGolem.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
                         ItemEntity itemEntity = new ItemEntity(this.level(), this.getX(), this.getY() + 1, this.getZ(), new ItemStack(ITEM_BY_DYE.get(dyeColor)));
                         this.level().addFreshEntity(itemEntity);
                         cir.setReturnValue(InteractionResult.SUCCESS);

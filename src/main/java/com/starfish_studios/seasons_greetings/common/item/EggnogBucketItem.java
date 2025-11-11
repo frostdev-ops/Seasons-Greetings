@@ -60,7 +60,7 @@ public class EggnogBucketItem extends Item {
             return new ItemStack(Items.GLASS_BOTTLE);
         } else {
             if (livingEntity instanceof Player player) {
-                if (!player.hasInfiniteMaterials()) {
+                if (!player.getAbilities().instabuild) {
                     itemStack.shrink(1);
                     ItemStack itemStack2 = new ItemStack(Items.BUCKET);
                     if (!player.getInventory().add(itemStack2)) {

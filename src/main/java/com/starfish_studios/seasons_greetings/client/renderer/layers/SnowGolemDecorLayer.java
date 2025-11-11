@@ -56,10 +56,10 @@ public class SnowGolemDecorLayer extends RenderLayer<SnowGolem, SnowGolemModel<S
     }
 
     public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int i, SnowGolem snowGolem, float f, float g, float h, float j, float k, float l) {
-        DyeColor dyeColor = getDyeColor(snowGolem.getItemBySlot(EquipmentSlot.BODY));
+        DyeColor dyeColor = getDyeColor(snowGolem.getItemBySlot(EquipmentSlot.CHEST));
         if (dyeColor != null) {
             VertexConsumer vertexConsumer = multiBufferSource.getBuffer(RenderType.entityCutout((ResourceLocation)TEXTURE_LOCATION.get(dyeColor)));
-            this.getParentModel().renderToBuffer(poseStack, vertexConsumer, i, OverlayTexture.NO_OVERLAY);
+            this.getParentModel().renderToBuffer(poseStack, vertexConsumer, i, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
         }
     }
 }

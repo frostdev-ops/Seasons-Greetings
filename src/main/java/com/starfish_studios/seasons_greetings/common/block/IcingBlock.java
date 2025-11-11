@@ -88,7 +88,7 @@ public class IcingBlock extends FaceAttachedHorizontalDirectionalBlock {
     }
 
     @Override
-    protected boolean canBeReplaced(BlockState blockState, BlockPlaceContext blockPlaceContext) {
+    public boolean canBeReplaced(BlockState blockState, BlockPlaceContext blockPlaceContext) {
         Direction clickedFace = blockPlaceContext.getClickedFace();
         return clickedFace == Direction.UP
                 && blockPlaceContext.getItemInHand().getItem() == this.asItem()

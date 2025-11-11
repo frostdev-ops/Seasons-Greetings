@@ -8,9 +8,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 
 public interface SGRecipeSerializer {
-    SimpleCraftingRecipeSerializer<GiftBoxColoring> GIFT_BOX_COLORING = register("gift_box_coloring", new SimpleCraftingRecipeSerializer<>(GiftBoxColoring::new));
+    SimpleCraftingRecipeSerializer<GiftBoxColoring> GIFT_BOX_COLORING = register("gift_box_coloring", new SimpleCraftingRecipeSerializer<>((resourceLocation, craftingBookCategory) -> new GiftBoxColoring(resourceLocation, craftingBookCategory)));
 
-    SimpleCraftingRecipeSerializer<StringLightsRecipe> STRING_LIGHTS = register("multicolor_lights_recipe", new SimpleCraftingRecipeSerializer<>(StringLightsRecipe::new));
+    SimpleCraftingRecipeSerializer<StringLightsRecipe> STRING_LIGHTS = register("multicolor_lights_recipe", new SimpleCraftingRecipeSerializer<>((resourceLocation, craftingBookCategory) -> new StringLightsRecipe(resourceLocation, craftingBookCategory)));
 
     static void registerCustomRecipes() {
     }

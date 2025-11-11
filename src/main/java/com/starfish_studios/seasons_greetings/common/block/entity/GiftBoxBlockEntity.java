@@ -153,8 +153,9 @@ public class GiftBoxBlockEntity extends RandomizableContainerBlockEntity impleme
 
 
 
+    // 1.20.1: Method is named 'load' instead of 'loadAdditional'
     protected void loadAdditional(CompoundTag compoundTag) {
-        super.loadAdditional(compoundTag);
+        super.load(compoundTag);
         this.loadFromTag(compoundTag);
 
     }

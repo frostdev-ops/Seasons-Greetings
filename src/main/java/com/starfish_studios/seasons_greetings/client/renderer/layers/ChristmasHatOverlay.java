@@ -23,6 +23,6 @@ public class ChristmasHatOverlay extends GeoRenderLayer<ChristmasHatItem> {
     public void render(PoseStack poseStack, ChristmasHatItem animatable, BakedGeoModel bakedModel, @Nullable RenderType renderType, MultiBufferSource bufferSource, @Nullable VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
         RenderType armorRenderType = RenderType.armorCutoutNoCull(TEXTURE);
         getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, armorRenderType,
-                bufferSource.getBuffer(armorRenderType), partialTick, packedLight, packedOverlay, 0xFFFFFFFF); // White color in ARGB format
+                bufferSource.getBuffer(armorRenderType), partialTick, packedLight, packedOverlay, 1f, 1f, 1f, 1f);
     }
 }

@@ -1,11 +1,10 @@
 package com.starfish_studios.seasons_greetings.registry;
 
-import com.starfish_studios.seasons_greetings.common.conditions.RecipeLoadCondition;
-import com.starfish_studios.seasons_greetings.SeasonsGreetings;
-import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.minecraft.resources.ResourceLocation;
+// This class was used in 1.21.1 with the newer ResourceConditionType API
+// In 1.20.1, the old API uses direct registration via ResourceConditions.register()
+// which is now handled in each individual condition class (RecipeLoadCondition, StructureSpawnCondition)
+// This class is kept for reference but is no longer actively used.
 
 public class SGConditions {
-    private static final ResourceLocation BLOCKS_ENABLED = SeasonsGreetings.id("blocks_enabled");
-    public static final ResourceConditionType<RecipeLoadCondition> BLOCKS = ResourceConditionType.create(BLOCKS_ENABLED, RecipeLoadCondition.CODEC);
+    // No longer needed - registration happens in individual condition classes
 }

@@ -1,0 +1,470 @@
+
+> Configure project :
+Fabric Loom: 1.8.13
+
+> Task :clean
+
+> Task :compileJava FAILED
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:199: error: incompatible types: ServerLevel cannot be converted to DamageSource
+        super.dropCustomDeathLoot(serverLevel, damageSource, bl);
+                                  ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:234: error: cannot find symbol
+        DyeColor dyeColor = getDyeColor(snowGolem.getItemBySlot(EquipmentSlot.BODY));
+                                                                             ^
+  symbol:   variable BODY
+  location: class EquipmentSlot
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:264: error: cannot find symbol
+                if (itemStack.is(ItemTags.WOOL_CARPETS) && snowGolem.getItemBySlot(EquipmentSlot.BODY).isEmpty()) {
+                                                                                                ^
+  symbol:   variable BODY
+  location: class EquipmentSlot
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:265: error: cannot find symbol
+                    snowGolem.setItemSlot(EquipmentSlot.BODY, itemStack.copyWithCount(1));
+                                                       ^
+  symbol:   variable BODY
+  location: class EquipmentSlot
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:324: error: cannot find symbol
+                        snowGolem.setItemSlot(EquipmentSlot.BODY, ItemStack.EMPTY);
+                                                           ^
+  symbol:   variable BODY
+  location: class EquipmentSlot
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/StringLightsRecipe.java:16: error: StringLightsRecipe is not abstract and does not override abstract method assemble(CraftingContainer,RegistryAccess) in Recipe
+public class StringLightsRecipe extends CustomRecipe {
+       ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/StringLightsRecipe.java:19: error: constructor CustomRecipe in class CustomRecipe cannot be applied to given types;
+        super(craftingBookCategory);
+        ^
+  required: ResourceLocation,CraftingBookCategory
+  found:    CraftingBookCategory
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/StringLightsRecipe.java:35: error: cannot find symbol
+                if (!itemIds.add(ResourceLocation.parse(stack.getItem().toString()))) {
+                                                 ^
+  symbol:   method parse(String)
+  location: class ResourceLocation
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/StringLightsRecipe.java:44: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/GiftBoxColoring.java:16: error: GiftBoxColoring is not abstract and does not override abstract method assemble(CraftingContainer,RegistryAccess) in Recipe
+public class GiftBoxColoring extends CustomRecipe {
+       ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/GiftBoxColoring.java:18: error: constructor CustomRecipe in class CustomRecipe cannot be applied to given types;
+        super(craftingBookCategory);
+        ^
+  required: ResourceLocation,CraftingBookCategory
+  found:    CraftingBookCategory
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/GiftBoxColoring.java:64: error: cannot find symbol
+        return itemStack.transmuteCopy(block, 1);
+                        ^
+  symbol:   method transmuteCopy(Block,int)
+  location: variable itemStack of type ItemStack
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/SGRecipeSerializer.java:11: error: incompatible types: invalid constructor reference
+    SimpleCraftingRecipeSerializer<GiftBoxColoring> GIFT_BOX_COLORING = register("gift_box_coloring", new SimpleCraftingRecipeSerializer<>(GiftBoxColoring::new));
+                                                                                                                                           ^
+    constructor GiftBoxColoring in class GiftBoxColoring cannot be applied to given types
+      required: CraftingBookCategory
+      found:    ResourceLocation,CraftingBookCategory
+      reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/SGRecipeSerializer.java:13: error: incompatible types: invalid constructor reference
+    SimpleCraftingRecipeSerializer<StringLightsRecipe> STRING_LIGHTS = register("multicolor_lights_recipe", new SimpleCraftingRecipeSerializer<>(StringLightsRecipe::new));
+                                                                                                                                                 ^
+    constructor StringLightsRecipe in class StringLightsRecipe cannot be applied to given types
+      required: CraftingBookCategory
+      found:    ResourceLocation,CraftingBookCategory
+      reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/WarmMilkItem.java:49: error: cannot find symbol
+                if (!player.hasInfiniteMaterials()) {
+                           ^
+  symbol:   method hasInfiniteMaterials()
+  location: variable player of type Player
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/EggnogBucketItem.java:63: error: cannot find symbol
+                if (!player.hasInfiniteMaterials()) {
+                           ^
+  symbol:   method hasInfiniteMaterials()
+  location: variable player of type Player
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/HotCocoaBucketItem.java:77: error: cannot find symbol
+                if (!player.hasInfiniteMaterials()) {
+                           ^
+  symbol:   method hasInfiniteMaterials()
+  location: variable player of type Player
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/ChristmasHatItem.java:26: error: incompatible types: Holder<ArmorMaterial> cannot be converted to ArmorMaterial
+        super(holder, type, properties);
+              ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/ChristmasHatItem.java:35: error: name clash: getHumanoidArmorModel(T,ItemStack,EquipmentSlot,HumanoidModel<T>) in <anonymous com.starfish_studios.seasons_greetings.common.item.ChristmasHatItem$1> and getHumanoidArmorModel(LivingEntity,ItemStack,EquipmentSlot,HumanoidModel<LivingEntity>) in RenderProvider have the same erasure, yet neither overrides the other
+            public <T extends LivingEntity> HumanoidModel<?> getHumanoidArmorModel(T livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<T> original) {
+                                                             ^
+  where T is a type-variable:
+    T extends LivingEntity declared in method <T>getHumanoidArmorModel(T,ItemStack,EquipmentSlot,HumanoidModel<T>)
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/ChristmasHatItem.java:34: error: method does not override or implement a method from a supertype
+            @Override
+            ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/EggnogItem.java:63: error: cannot find symbol
+                if (!player.hasInfiniteMaterials()) {
+                           ^
+  symbol:   method hasInfiniteMaterials()
+  location: variable player of type Player
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/GingerbreadManItem.java:29: error: method setTame in class TamableAnimal cannot be applied to given types;
+            gingerbreadMan.setTame(true, true);
+                          ^
+  required: boolean
+  found:    boolean,boolean
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/HotCocoaItem.java:48: error: cannot find symbol
+                if (!player.hasInfiniteMaterials()) {
+                           ^
+  symbol:   method hasInfiniteMaterials()
+  location: variable player of type Player
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:71: error: method setTame in class TamableAnimal cannot be applied to given types;
+        this.setTame(false, false);
+            ^
+  required: boolean
+  found:    boolean,boolean
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:137: error: incompatible types: ServerLevel cannot be converted to DamageSource
+        super.dropCustomDeathLoot(serverLevel, damageSource, bl);
+                                  ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:185: error: cannot find symbol
+                return InteractionResult.SUCCESS_NO_ITEM_USED;
+                                        ^
+  symbol:   variable SUCCESS_NO_ITEM_USED
+  location: class InteractionResult
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:233: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:239: error: method finalizeSpawn in class AgeableMob cannot be applied to given types;
+        return super.finalizeSpawn(serverLevelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
+                    ^
+  required: ServerLevelAccessor,DifficultyInstance,MobSpawnType,SpawnGroupData,CompoundTag
+  found:    ServerLevelAccessor,DifficultyInstance,MobSpawnType,@org.jetbrains.annotations.Nullable SpawnGroupData
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:261: error: incompatible types: Ingredient is not a functional interface
+        this.goalSelector.addGoal(4, new TemptGoal(this, 1.2, (itemStack) -> itemStack.is(Items.COOKIE), false));
+                                     ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:263: error: constructor FollowOwnerGoal in class FollowOwnerGoal cannot be applied to given types;
+        this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.0, 10.0F, 2.0F));
+                                     ^
+  required: TamableAnimal,double,float,float,boolean
+  found:    GingerbreadMan,double,float,float
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/CopyOwnerBreakGoal.java:119: error: cannot find symbol
+        double maxReach = gingerbreadMan.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE);
+                                                                     ^
+  symbol:   variable BLOCK_INTERACTION_RANGE
+  location: class Attributes
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/CopyOwnerBreakGoal.java:300: error: cannot find symbol
+            int efficiencyLevel = EnchantmentHelper.getLevel(Enchantments.BLOCK_EFFICIENCY, mainHandItem);
+                                                   ^
+  symbol:   method getLevel(Enchantment,ItemStack)
+  location: class EnchantmentHelper
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/CopyOwnerBreakGoal.java:317: error: cannot find symbol
+            int efficiencyLevel = EnchantmentHelper.getLevel(Enchantments.BLOCK_EFFICIENCY, mainHandItem);
+                                                   ^
+  symbol:   method getLevel(Enchantment,ItemStack)
+  location: class EnchantmentHelper
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/CopyOwnerBreakGoal.java:331: error: method isCorrectToolForDrops in class Item cannot be applied to given types;
+            return tieredItem.isCorrectToolForDrops(stack, state);
+                             ^
+  required: BlockState
+  found:    ItemStack,BlockState
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/CopyOwnerBreakGoal.java:344: error: method isCorrectToolForDrops in class Item cannot be applied to given types;
+            return tieredItem.isCorrectToolForDrops(mainHandItem, blockState);
+                             ^
+  required: BlockState
+  found:    ItemStack,BlockState
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/CopyOwnerBreakGoal.java:373: error: method isCorrectToolForDrops in class Item cannot be applied to given types;
+            return tieredItem.isCorrectToolForDrops(mainHandItem, blockState);
+                             ^
+  required: BlockState
+  found:    ItemStack,BlockState
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/WrappedBlock.java:39: error: updateShape(BlockState,Direction,BlockState,LevelAccessor,BlockPos,BlockPos) in WrappedBlock cannot override updateShape(BlockState,Direction,BlockState,LevelAccessor,BlockPos,BlockPos) in MultifaceBlock
+    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/WrappedBlock.java:47: error: canBeReplaced(BlockState,BlockPlaceContext) in WrappedBlock cannot override canBeReplaced(BlockState,BlockPlaceContext) in MultifaceBlock
+    protected boolean canBeReplaced(BlockState blockState, BlockPlaceContext blockPlaceContext) {
+                      ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/WrappedBlock.java:51: error: getFluidState(BlockState) in WrappedBlock cannot override getFluidState(BlockState) in BlockBehaviour
+    protected @NotNull FluidState getFluidState(BlockState blockState) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/WrappedBlock.java:55: error: propagatesSkylightDown(BlockState,BlockGetter,BlockPos) in WrappedBlock cannot override propagatesSkylightDown(BlockState,BlockGetter,BlockPos) in Block
+    protected boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+                      ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GumdropBlock.java:23: error: getCollisionShape(BlockState,BlockGetter,BlockPos,CollisionContext) in GumdropBlock cannot override getCollisionShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
+    protected @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GumdropBlock.java:27: error: getBlockSupportShape(BlockState,BlockGetter,BlockPos) in GumdropBlock cannot override getBlockSupportShape(BlockState,BlockGetter,BlockPos) in BlockBehaviour
+    protected @NotNull VoxelShape getBlockSupportShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GumdropBlock.java:31: error: getVisualShape(BlockState,BlockGetter,BlockPos,CollisionContext) in GumdropBlock cannot override getVisualShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
+    protected @NotNull VoxelShape getVisualShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:119: error: cannot find symbol
+                    blockEntity.applyComponentsFromItemStack(giftBoxItem);
+                               ^
+  symbol:   method applyComponentsFromItemStack(ItemStack)
+  location: variable blockEntity of type BlockEntity
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:166: error: playerWillDestroy(Level,BlockPos,BlockState,Player) in GiftBoxBlock cannot override playerWillDestroy(Level,BlockPos,BlockState,Player) in Block
+    public @NotNull BlockState playerWillDestroy(Level level, BlockPos blockPos, BlockState blockState, Player player) {
+                               ^
+  return type @org.jetbrains.annotations.NotNull BlockState is not compatible with void
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:171: error: cannot find symbol
+                itemStack.applyComponents(blockEntity.collectComponents());
+                                                     ^
+  symbol:   method collectComponents()
+  location: variable blockEntity of type BlockEntity
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:180: error: incompatible types: void cannot be converted to @org.jetbrains.annotations.NotNull BlockState
+        return super.playerWillDestroy(level, blockPos, blockState, player);
+                                      ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:183: error: getDrops(BlockState,Builder) in GiftBoxBlock cannot override getDrops(BlockState,Builder) in BlockBehaviour
+    protected @NotNull List<ItemStack> getDrops(BlockState blockState, LootParams.Builder builder) {
+                                       ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:199: error: onRemove(BlockState,Level,BlockPos,BlockState,boolean) in GiftBoxBlock cannot override onRemove(BlockState,Level,BlockPos,BlockState,boolean) in BlockBehaviour
+    protected void onRemove(BlockState blockState, Level level, BlockPos blockPos, BlockState blockState2, boolean bl) {
+                   ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:242: error: getBlockSupportShape(BlockState,BlockGetter,BlockPos) in GiftBoxBlock cannot override getBlockSupportShape(BlockState,BlockGetter,BlockPos) in BlockBehaviour
+    protected @NotNull VoxelShape getBlockSupportShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:253: error: getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in GiftBoxBlock cannot override getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
+    protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:257: error: propagatesSkylightDown(BlockState,BlockGetter,BlockPos) in GiftBoxBlock cannot override propagatesSkylightDown(BlockState,BlockGetter,BlockPos) in Block
+    protected boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+                      ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:261: error: hasAnalogOutputSignal(BlockState) in GiftBoxBlock cannot override hasAnalogOutputSignal(BlockState) in BlockBehaviour
+    protected boolean hasAnalogOutputSignal(BlockState blockState) {
+                      ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:265: error: getAnalogOutputSignal(BlockState,Level,BlockPos) in GiftBoxBlock cannot override getAnalogOutputSignal(BlockState,Level,BlockPos) in BlockBehaviour
+    protected int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos blockPos) {
+                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:276: error: method saveToItem in class BlockEntity cannot be applied to given types;
+            giftBoxBlockEntity.saveToItem(itemStack, levelReader.registryAccess());
+                              ^
+  required: ItemStack
+  found:    ItemStack,RegistryAccess
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:324: error: rotate(BlockState,Rotation) in GiftBoxBlock cannot override rotate(BlockState,Rotation) in BlockBehaviour
+    protected @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:328: error: mirror(BlockState,Mirror) in GiftBoxBlock cannot override mirror(BlockState,Mirror) in BlockBehaviour
+    protected @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:333: error: cannot find symbol
+        CONTENTS = ResourceLocation.withDefaultNamespace("contents");
+                                   ^
+  symbol:   method withDefaultNamespace(String)
+  location: class ResourceLocation
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/entity/GiftBoxBlockEntity.java:157: error: cannot find symbol
+        super.loadAdditional(compoundTag);
+             ^
+  symbol: method loadAdditional(CompoundTag)
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GingerbreadDoorBlock.java:8: error: incompatible types: BlockSetType cannot be converted to Properties
+        super(blockSetType, properties);
+              ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/IcicleBlock.java:93: error: getFluidState(BlockState) in IcicleBlock cannot override getFluidState(BlockState) in BlockBehaviour
+    protected @NotNull FluidState getFluidState(BlockState blockState) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/IcicleBlock.java:98: error: getOcclusionShape(BlockState,BlockGetter,BlockPos) in IcicleBlock cannot override getOcclusionShape(BlockState,BlockGetter,BlockPos) in BlockBehaviour
+    protected @NotNull VoxelShape getOcclusionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/IcicleBlock.java:103: error: getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in IcicleBlock cannot override getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
+    protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/IcicleBlock.java:126: error: isCollisionShapeFullBlock(BlockState,BlockGetter,BlockPos) in IcicleBlock cannot override isCollisionShapeFullBlock(BlockState,BlockGetter,BlockPos) in BlockBehaviour
+    protected boolean isCollisionShapeFullBlock(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+                      ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/IcicleBlock.java:130: error: getMaxHorizontalOffset() in IcicleBlock cannot override getMaxHorizontalOffset() in BlockBehaviour
+    protected float getMaxHorizontalOffset() {
+                    ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/IcicleBlock.java:155: error: canSurvive(BlockState,LevelReader,BlockPos) in IcicleBlock cannot override canSurvive(BlockState,LevelReader,BlockPos) in BlockBehaviour
+    protected boolean canSurvive(BlockState blockState, LevelReader levelReader, BlockPos blockPos) {
+                      ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/IcicleBlock.java:159: error: updateShape(BlockState,Direction,BlockState,LevelAccessor,BlockPos,BlockPos) in IcicleBlock cannot override updateShape(BlockState,Direction,BlockState,LevelAccessor,BlockPos,BlockPos) in BlockBehaviour
+    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/IcicleBlock.java:186: error: onProjectileHit(Level,BlockState,BlockHitResult,Projectile) in IcicleBlock cannot override onProjectileHit(Level,BlockState,BlockHitResult,Projectile) in BlockBehaviour
+    protected void onProjectileHit(Level level, BlockState blockState, BlockHitResult blockHitResult, Projectile projectile) {
+                   ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/IcicleBlock.java:189: error: cannot find symbol
+            if (projectile.mayInteract(level, blockPos) && projectile.mayBreak(level)) {
+                                                                     ^
+  symbol:   method mayBreak(Level)
+  location: variable projectile of type Projectile
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/IcicleBlock.java:213: error: tick(BlockState,ServerLevel,BlockPos,RandomSource) in IcicleBlock cannot override tick(BlockState,ServerLevel,BlockPos,RandomSource) in BlockBehaviour
+    protected void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
+                   ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GumdropButtonBlock.java:12: error: constructor ButtonBlock in class ButtonBlock cannot be applied to given types;
+        super(blockSetType, i, properties);
+        ^
+  required: Properties,BlockSetType,int,boolean
+  found:    BlockSetType,int,Properties
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/IcingBlock.java:91: error: canBeReplaced(BlockState,BlockPlaceContext) in IcingBlock cannot override canBeReplaced(BlockState,BlockPlaceContext) in BlockBehaviour
+    protected boolean canBeReplaced(BlockState blockState, BlockPlaceContext blockPlaceContext) {
+                      ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/WreathBlock.java:64: error: getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in WreathBlock cannot override getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
+    protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+                                  ^
+  attempting to assign weaker access privileges; was public
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGPotions.java:30: error: cannot find symbol
+        return Registry.register(BuiltInRegistries.POTION, ResourceLocation.withDefaultNamespace(string), potion);
+                                                                           ^
+  symbol:   method withDefaultNamespace(String)
+  location: class ResourceLocation
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:14: error: incompatible types: ArmorMaterials cannot be converted to Holder<ArmorMaterial>
+    public static final Item CHRISTMAS_HAT = registerItem("christmas_hat", new ChristmasHatItem(ArmorMaterials.LEATHER, ArmorItem.Type.HELMET, new Item.Properties()));
+                                                                                                              ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:21: error: cannot find symbol
+                    .saturationModifier(0.3f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:27: error: cannot find symbol
+                    .saturationModifier(0.1f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:33: error: cannot find symbol
+                    .saturationModifier(0.1f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:41: error: cannot find symbol
+                    .saturationModifier(0.1f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:48: error: cannot find symbol
+                    .saturationModifier(0.1f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:55: error: cannot find symbol
+                    .saturationModifier(0.3f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:62: error: cannot find symbol
+                    .saturationModifier(0.3f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:70: error: cannot find symbol
+                    .saturationModifier(0.3f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGBlocks.java:18: error: cannot find symbol
+    public static final Block MILK_CAULDRON = registerBlock("milk_cauldron", new MilkCauldronBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON), null));
+                                                                                                                   ^
+  symbol:   method ofFullCopy(Block)
+  location: class Properties
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGBlocks.java:19: error: cannot find symbol
+    public static final Block HOT_COCOA_CAULDRON = registerBlock("hot_cocoa_cauldron", new HotCocoaCauldronBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON), null));
+                                                                                                                                 ^
+  symbol:   method ofFullCopy(Block)
+  location: class Properties
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGBlocks.java:20: error: cannot find symbol
+    public static final Block EGGNOG_CAULDRON = registerBlock("eggnog_cauldron", new EggnogCauldronBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON), null));
+                                                                                                                         ^
+  symbol:   method ofFullCopy(Block)
+  location: class Properties
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGBlocks.java:69: error: incompatible types: BlockSetType cannot be converted to Properties
+    public static final Block GINGERBREAD_DOOR = registerBlock("gingerbread_door", new DoorBlock(BlockSetType.OAK, gingerbreadProperties.noOcclusion().pushReaction(PushReaction.DESTROY)));
+                                                                                                             ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGBlocks.java:70: error: incompatible types: BlockSetType cannot be converted to Properties
+    public static final Block GINGERBREAD_TRAPDOOR = registerBlock("gingerbread_trapdoor", new TrapDoorBlock(BlockSetType.OAK, gingerbreadProperties.noOcclusion().pushReaction(PushReaction.DESTROY)));
+                                                                                                                         ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/model/GingerbreadManModel.java:40: error: incompatible types: CoreGeoBone cannot be converted to GeoBone
+        GeoBone root = this.getAnimationProcessor().getBone("rootRot");
+                                                           ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/model/ChristmasHatModel.java:37: error: incompatible types: CoreGeoBone cannot be converted to GeoBone
+        GeoBone hatTip = this.getAnimationProcessor().getBone("poof");
+                                                             ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/model/ChristmasHatModel.java:38: error: incompatible types: CoreGeoBone cannot be converted to GeoBone
+        GeoBone hatBase = this.getAnimationProcessor().getBone("root");
+                                                              ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/layers/ChristmasHatOverlay.java:25: error: method reRender in interface GeoRenderer<T> cannot be applied to given types;
+        getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, armorRenderType,
+                     ^
+  required: BakedGeoModel,PoseStack,MultiBufferSource,ChristmasHatItem,RenderType,VertexConsumer,float,int,int,float,float,float,float
+  found:    BakedGeoModel,PoseStack,MultiBufferSource,ChristmasHatItem,RenderType,VertexConsumer,float,int,int,int
+  reason: actual and formal argument lists differ in length
+  where T is a type-variable:
+    T extends GeoAnimatable declared in interface GeoRenderer
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/layers/SnowGolemDecorLayer.java:59: error: cannot find symbol
+        DyeColor dyeColor = getDyeColor(snowGolem.getItemBySlot(EquipmentSlot.BODY));
+                                                                             ^
+  symbol:   variable BODY
+  location: class EquipmentSlot
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/layers/SnowGolemDecorLayer.java:62: error: method renderToBuffer in class HierarchicalModel<E> cannot be applied to given types;
+            this.getParentModel().renderToBuffer(poseStack, vertexConsumer, i, OverlayTexture.NO_OVERLAY);
+                                 ^
+  required: PoseStack,VertexConsumer,int,int,float,float,float,float
+  found:    PoseStack,VertexConsumer,int,int
+  reason: actual and formal argument lists differ in length
+  where E is a type-variable:
+    E extends Entity declared in class HierarchicalModel
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/layers/SnowGolemNosesLayer.java:41: error: method renderToBuffer in class HierarchicalModel<E> cannot be applied to given types;
+            this.getParentModel().renderToBuffer(poseStack, vertexConsumer, i, OverlayTexture.NO_OVERLAY);
+                                 ^
+  required: PoseStack,VertexConsumer,int,int,float,float,float,float
+  found:    PoseStack,VertexConsumer,int,int
+  reason: actual and formal argument lists differ in length
+  where E is a type-variable:
+    E extends Entity declared in class HierarchicalModel
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/ChristmasHatRenderer.java:22: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/event/WreathInteractions.java:43: error: cannot find symbol
+        player.getItemInHand(hand).hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+                                                                       ^
+  symbol:   method getSlotForHand(InteractionHand)
+  location: class LivingEntity
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGMenus.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+97 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 761ms
+2 actionable tasks: 2 executed

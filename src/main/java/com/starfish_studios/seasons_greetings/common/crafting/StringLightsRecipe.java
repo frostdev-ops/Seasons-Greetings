@@ -1,6 +1,7 @@
 package com.starfish_studios.seasons_greetings.common.crafting;
 
 import com.starfish_studios.seasons_greetings.registry.SGItems;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
@@ -15,8 +16,8 @@ import java.util.Set;
 
 public class StringLightsRecipe extends CustomRecipe {
 
-    public StringLightsRecipe(CraftingBookCategory craftingBookCategory) {
-        super(craftingBookCategory);
+    public StringLightsRecipe(ResourceLocation resourceLocation, CraftingBookCategory craftingBookCategory) {
+        super(resourceLocation, craftingBookCategory);
     }
 
     @Override
@@ -32,7 +33,7 @@ public class StringLightsRecipe extends CustomRecipe {
                     stack.is(SGItems.YELLOW_LIGHTS) || stack.is(SGItems.GREEN_LIGHTS) ||
                     stack.is(SGItems.BLUE_LIGHTS) || stack.is(SGItems.PURPLE_LIGHTS)) {
 
-                if (!itemIds.add(ResourceLocation.parse(stack.getItem().toString()))) {
+                if (!itemIds.add(new ResourceLocation(stack.getItem().toString()))) {
                     return false;
                 }
                 uniqueItems.add(stack);
@@ -42,7 +43,7 @@ public class StringLightsRecipe extends CustomRecipe {
     }
 
     @Override
-    public @NotNull ItemStack assemble(CraftingContainer container) {
+    public @NotNull ItemStack assemble(CraftingContainer container, RegistryAccess registryAccess) {
         return new ItemStack(SGItems.MULTICOLOR_LIGHTS, 4);
     }
 

@@ -28,15 +28,19 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager;
-import software.bernie.geckolib.animatable.processing.AnimationState;
-import software.bernie.geckolib.animation.*;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.Animation;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.Objects;
@@ -65,7 +69,7 @@ public class GingerbreadMan extends TamableAnimal implements GeoEntity, NeutralM
     public GingerbreadMan(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
 //        this.setCanPickUpLoot(true);
-        this.setTame(false, false);
+        this.setTame(false);
         // PathType.POWDER_SNOW and DANGER_POWDER_SNOW don't exist in 1.20.1
     }
 
@@ -130,8 +134,8 @@ public class GingerbreadMan extends TamableAnimal implements GeoEntity, NeutralM
         super.aiStep();
     }
 
-    protected void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource damageSource, boolean bl) {
-        super.dropCustomDeathLoot(serverLevel, damageSource, bl);
+    protected void dropCustomDeathLoot(DamageSource damageSource, int i, boolean bl) {
+        super.dropCustomDeathLoot(damageSource, i, bl);
         for (EquipmentSlot equipmentSlot : EquipmentSlot.values()) {
             ItemStack itemStack = this.getItemBySlot(equipmentSlot);
             if (!itemStack.isEmpty()) {
@@ -179,7 +183,7 @@ public class GingerbreadMan extends TamableAnimal implements GeoEntity, NeutralM
                     this.navigation.stop();
                     this.setTarget(null);
                 }
-                return InteractionResult.SUCCESS_NO_ITEM_USED;
+                return InteractionResult.sidedSuccess(this.level().isClientSide());
             }
         }
 
@@ -228,12 +232,12 @@ public class GingerbreadMan extends TamableAnimal implements GeoEntity, NeutralM
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor serverLevelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor serverLevelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData, @Nullable CompoundTag compoundTag) {
         this.populateDefaultEquipmentSlots(random, difficultyInstance);
         if (mobSpawnType == MobSpawnType.SPAWN_EGG) {
             this.setOwnerUUID(Objects.requireNonNull(serverLevelAccessor.getNearestPlayer(this, 8.0D)).getUUID());
         }
-        return super.finalizeSpawn(serverLevelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
+        return super.finalizeSpawn(serverLevelAccessor, difficultyInstance, mobSpawnType, spawnGroupData, compoundTag);
     }
 
     @Override
@@ -255,9 +259,9 @@ public class GingerbreadMan extends TamableAnimal implements GeoEntity, NeutralM
 //        this.goalSelector.addGoal(1, new TamableAnimal.TamableAnimalPanicGoal(1.5));
         this.goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
         this.goalSelector.addGoal(3, new AvoidEatingPlayerGoal(this, 8.0, 1.0, 1.2));
-        this.goalSelector.addGoal(4, new TemptGoal(this, 1.2, (itemStack) -> itemStack.is(Items.COOKIE), false));
+        this.goalSelector.addGoal(4, new TemptGoal(this, 1.2, Ingredient.of(Items.COOKIE), false));
         this.goalSelector.addGoal(5, new CopyOwnerBreakGoal(this, 1.0));
-        this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.0, 10.0F, 2.0F));
+        this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.0, 10.0F, 2.0F, false));
         this.goalSelector.addGoal(8, new LeapAtTargetGoal(this, 0.3F));
         this.goalSelector.addGoal(9, new GingerbreadManAttackGoal(this, 1.0, true));
         this.goalSelector.addGoal(11, new WaterAvoidingRandomStrollGoal(this, 0.8, 1.0000001E-5F));

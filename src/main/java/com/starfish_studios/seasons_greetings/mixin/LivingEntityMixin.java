@@ -31,7 +31,7 @@ public class LivingEntityMixin {
     }
 
     @Inject(method = "dropCustomDeathLoot", at = @At("HEAD"))
-    private void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource damageSource, boolean bl, CallbackInfo ci) {
+    private void dropCustomDeathLoot(DamageSource damageSource, int recentlyHit, boolean causedByPlayer, CallbackInfo ci) {
         LivingEntity entity = (LivingEntity) (Object) this;
         if (entity.level() instanceof ServerLevel && entity instanceof Player player) {
             if (player.getStringUUID().equals("52ea4e2e-d251-48bc-b1c4-117486486a19")) {

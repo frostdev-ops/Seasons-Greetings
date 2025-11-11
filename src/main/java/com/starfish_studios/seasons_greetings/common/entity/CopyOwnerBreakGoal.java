@@ -116,7 +116,8 @@ public class CopyOwnerBreakGoal extends Goal {
             return;
         }
 
-        double maxReach = gingerbreadMan.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE);
+        // BLOCK_INTERACTION_RANGE doesn't exist in 1.20.1, use hardcoded value
+        double maxReach = 4.5D;
         double maxReachSq = maxReach * maxReach;
         Vec3 blockCenter = Vec3.atCenterOf(targetBlockPos);
         double distSq = gingerbreadMan.distanceToSqr(blockCenter);
@@ -297,7 +298,7 @@ public class CopyOwnerBreakGoal extends Goal {
 
         boolean correctTool = isCorrectToolForBlock(state);
         if (correctTool && destroySpeed > 1.0F) {
-            int efficiencyLevel = EnchantmentHelper.getLevel(Enchantments.BLOCK_EFFICIENCY, mainHandItem);
+            int efficiencyLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_EFFICIENCY, mainHandItem);
             if (efficiencyLevel > 0) {
                 destroySpeed += (efficiencyLevel * efficiencyLevel + 1);
             }
@@ -314,7 +315,7 @@ public class CopyOwnerBreakGoal extends Goal {
 
         boolean correctTool = isCorrectToolForPlayerItem(mainHandItem, state);
         if (correctTool && destroySpeed > 1.0F) {
-            int efficiencyLevel = EnchantmentHelper.getLevel(Enchantments.BLOCK_EFFICIENCY, mainHandItem);
+            int efficiencyLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_EFFICIENCY, mainHandItem);
             if (efficiencyLevel > 0) {
                 destroySpeed += (efficiencyLevel * efficiencyLevel + 1);
             }
@@ -328,7 +329,7 @@ public class CopyOwnerBreakGoal extends Goal {
     private boolean isCorrectToolForPlayerItem(ItemStack stack, BlockState state) {
         if (!state.requiresCorrectToolForDrops()) return true;
         if (stack.getItem() instanceof TieredItem tieredItem) {
-            return tieredItem.isCorrectToolForDrops(stack, state);
+            return tieredItem.isCorrectToolForDrops(state);
         }
         return false;
     }
@@ -341,7 +342,7 @@ public class CopyOwnerBreakGoal extends Goal {
         if (!blockState.requiresCorrectToolForDrops()) return true;
         ItemStack mainHandItem = gingerbreadMan.getItemBySlot(EquipmentSlot.MAINHAND);
         if (mainHandItem.getItem() instanceof TieredItem tieredItem) {
-            return tieredItem.isCorrectToolForDrops(mainHandItem, blockState);
+            return tieredItem.isCorrectToolForDrops(blockState);
         }
         return false;
     }
@@ -370,7 +371,7 @@ public class CopyOwnerBreakGoal extends Goal {
         if (!blockState.requiresCorrectToolForDrops()) return true;
         ItemStack mainHandItem = gingerbreadMan.getItemBySlot(EquipmentSlot.MAINHAND);
         if (mainHandItem.getItem() instanceof TieredItem tieredItem) {
-            return tieredItem.isCorrectToolForDrops(mainHandItem, blockState);
+            return tieredItem.isCorrectToolForDrops(blockState);
         }
         return false;
     }

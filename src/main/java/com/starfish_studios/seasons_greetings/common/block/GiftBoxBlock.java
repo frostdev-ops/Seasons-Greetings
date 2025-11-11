@@ -95,7 +95,7 @@ public class GiftBoxBlock extends BaseEntityBlock {
     }
 
 
-    protected @NotNull InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
+    public @NotNull InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
         ItemStack itemStack = player.getItemInHand(InteractionHand.MAIN_HAND);
 
 
@@ -115,8 +115,11 @@ public class GiftBoxBlock extends BaseEntityBlock {
                     CompoundTag tag = giftBoxItem.getOrCreateTag();
                     tag.putByte("BowColor", (byte) dyeColor.getId());
 
+                    // 1.20.1: Manually apply NBT from ItemStack to BlockEntity
                     assert blockEntity != null;
-                    blockEntity.applyComponentsFromItemStack(giftBoxItem);
+                    if (giftBoxItem.hasTag()) {
+                        blockEntity.load(giftBoxItem.getTag());
+                    }
 
                     level.setBlock(blockPos, blockState.setValue(BOW, dyeColor), 3);
                     if (!player.isCreative()) {
@@ -159,16 +162,18 @@ public class GiftBoxBlock extends BaseEntityBlock {
         return this.defaultBlockState().setValue(FACING, blockPlaceContext.getHorizontalDirection().getOpposite());
     }
 
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, BOW);
     }
 
-    public @NotNull BlockState playerWillDestroy(Level level, BlockPos blockPos, BlockState blockState, Player player) {
+    public void playerWillDestroy(Level level, BlockPos blockPos, BlockState blockState, Player player) {
         BlockEntity blockEntity = level.getBlockEntity(blockPos);
         if (blockEntity instanceof GiftBoxBlockEntity giftBoxBlockEntity) {
             if (!level.isClientSide && player.isCreative() && !giftBoxBlockEntity.isEmpty()) {
                 ItemStack itemStack = getColoredItemStack(this.getColor());
-                itemStack.applyComponents(blockEntity.collectComponents());
+                // 1.20.1: Manually save BlockEntity data to NBT and apply to ItemStack
+                CompoundTag nbtTag = blockEntity.saveWithoutMetadata();
+                itemStack.setTag(nbtTag);
                 ItemEntity itemEntity = new ItemEntity(level, (double) blockPos.getX() + 0.5, (double) blockPos.getY() + 0.5, (double) blockPos.getZ() + 0.5, itemStack);
                 itemEntity.setDefaultPickUpDelay();
                 level.addFreshEntity(itemEntity);
@@ -177,10 +182,10 @@ public class GiftBoxBlock extends BaseEntityBlock {
             }
         }
 
-        return super.playerWillDestroy(level, blockPos, blockState, player);
+        super.playerWillDestroy(level, blockPos, blockState, player);
     }
 
-    protected @NotNull List<ItemStack> getDrops(BlockState blockState, LootParams.Builder builder) {
+    public @NotNull List<ItemStack> getDrops(BlockState blockState, LootParams.Builder builder) {
         BlockEntity blockEntity = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (blockEntity instanceof GiftBoxBlockEntity giftBoxBlockEntity) {
             builder = builder.withDynamicDrop(CONTENTS, (consumer) -> {
@@ -196,7 +201,7 @@ public class GiftBoxBlock extends BaseEntityBlock {
 
 
 
-    protected void onRemove(BlockState blockState, Level level, BlockPos blockPos, BlockState blockState2, boolean bl) {
+    public void onRemove(BlockState blockState, Level level, BlockPos blockPos, BlockState blockState2, boolean bl) {
         if (!blockState.is(blockState2.getBlock())) {
             BlockEntity blockEntity = level.getBlockEntity(blockPos);
             super.onRemove(blockState, level, blockPos, blockState2, bl);
@@ -239,7 +244,7 @@ public class GiftBoxBlock extends BaseEntityBlock {
 
     }
 
-    protected @NotNull VoxelShape getBlockSupportShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+    public @NotNull VoxelShape getBlockSupportShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
         BlockEntity blockEntity = blockGetter.getBlockEntity(blockPos);
         if (blockEntity instanceof GiftBoxBlockEntity giftBoxBlockEntity) {
             if (!giftBoxBlockEntity.isClosed()) {
@@ -250,19 +255,19 @@ public class GiftBoxBlock extends BaseEntityBlock {
         return Shapes.block();
     }
 
-    protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+    public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         return Shapes.block();
     }
 
-    protected boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+    public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
         return true;
     }
 
-    protected boolean hasAnalogOutputSignal(BlockState blockState) {
+    public boolean hasAnalogOutputSignal(BlockState blockState) {
         return true;
     }
 
-    protected int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos blockPos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos blockPos) {
         return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(blockPos));
     }
 
@@ -273,7 +278,8 @@ public class GiftBoxBlock extends BaseEntityBlock {
             DyeColor bowColor = DyeColor.byName(blockState.getValue(BOW).getName(), DyeColor.WHITE);
             tag.putByte("BowColor", (byte) bowColor.getId());
 
-            giftBoxBlockEntity.saveToItem(itemStack, levelReader.registryAccess());
+            // 1.20.1: saveToItem doesn't take RegistryAccess parameter
+            giftBoxBlockEntity.saveToItem(itemStack);
         });
         return itemStack;
     }
@@ -321,15 +327,15 @@ public class GiftBoxBlock extends BaseEntityBlock {
         return new ItemStack(getBlockByColor(dyeColor));
     }
 
-    protected @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
+    public @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
         return blockState.setValue(FACING, rotation.rotate(blockState.getValue(FACING)));
     }
 
-    protected @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {
+    public @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {
         return blockState.rotate(mirror.getRotation(blockState.getValue(FACING)));
     }
 
     static {
-        CONTENTS = ResourceLocation.withDefaultNamespace("contents");
+        CONTENTS = new ResourceLocation("minecraft", "contents");
     }
 }

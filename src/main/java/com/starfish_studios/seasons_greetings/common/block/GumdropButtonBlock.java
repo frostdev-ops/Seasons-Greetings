@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 public class GumdropButtonBlock extends ButtonBlock {
 
     public GumdropButtonBlock(BlockSetType blockSetType, int i, Properties properties) {
-        super(blockSetType, i, properties);
+        super(properties, blockSetType, i, true);
     }
 
     @Override

@@ -18,19 +18,19 @@ public class SGItems {
     public static final Item FRUITCAKE = registerItem("fruitcake", new Item(new Item.Properties()
             .food(new FoodProperties.Builder()
                     .nutrition(10)
-                    .saturationModifier(0.3f)
+                    .saturationMod(0.3f)
             .build())));
 
     public static final Item GINGERBREAD_COOKIE = registerItem("gingerbread_cookie", new Item(new Item.Properties()
             .food(new FoodProperties.Builder()
                     .nutrition(2)
-                    .saturationModifier(0.1f)
+                    .saturationMod(0.1f)
             .build())));
 
     public static final Item BROKEN_GINGERBREAD_MAN = registerItem("broken_gingerbread_man", new Item(new Item.Properties()
             .food(new FoodProperties.Builder()
                     .nutrition(1)
-                    .saturationModifier(0.1f)
+                    .saturationMod(0.1f)
             .build())));
 
     public static final Item GINGERBREAD_MAN = registerItem("gingerbread_man", new GingerbreadManItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
@@ -38,28 +38,28 @@ public class SGItems {
     public static final Item GINGERBREAD_CRUMBS = registerItem("gingerbread_crumbs", new Item(new Item.Properties()
             .food(new FoodProperties.Builder()
                     .nutrition(1)
-                    .saturationModifier(0.1f)
+                    .saturationMod(0.1f)
                     .fast()
             .build())));
 
     public static final Item CHOCOLATE = registerItem("chocolate", new Item(new Item.Properties()
             .food(new FoodProperties.Builder()
                     .nutrition(2)
-                    .saturationModifier(0.1f)
+                    .saturationMod(0.1f)
             .build())));
 
 //    public static final Item WARM_MILK_BUCKET = registerItem("warm_milk_bucket", new WarmMilkBucketItem(new Item.Properties()));
     public static final Item WARM_MILK = registerItem("warm_milk", new WarmMilkItem(new Item.Properties()
             .food(new FoodProperties.Builder()
                     .nutrition(4)
-                    .saturationModifier(0.3f)
+                    .saturationMod(0.3f)
             .build())));
 
     public static final Item HOT_COCOA_BUCKET = registerItem("hot_cocoa_bucket", new HotCocoaBucketItem(new Item.Properties()));
     public static  final Item HOT_COCOA = registerItem("hot_cocoa", new HotCocoaItem(new Item.Properties()
             .food(new FoodProperties.Builder()
                     .nutrition(4)
-                    .saturationModifier(0.3f)
+                    .saturationMod(0.3f)
             .build())));
 
 
@@ -67,7 +67,7 @@ public class SGItems {
     public static final Item EGGNOG = registerItem("eggnog", new EggnogItem(new Item.Properties()
             .food(new FoodProperties.Builder()
                     .nutrition(4)
-                    .saturationModifier(0.3f)
+                    .saturationMod(0.3f)
             .build())));
 
     // endregion

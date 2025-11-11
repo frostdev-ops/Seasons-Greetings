@@ -25,6 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
+import software.bernie.geckolib.core.object.Color;
 
 import static com.starfish_studios.seasons_greetings.SeasonsGreetings.getColor;
 

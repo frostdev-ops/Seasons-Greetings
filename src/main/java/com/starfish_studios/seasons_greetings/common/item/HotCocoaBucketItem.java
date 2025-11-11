@@ -74,7 +74,7 @@ public class HotCocoaBucketItem extends Item {
             return new ItemStack(Items.BUCKET);
         } else {
             if (livingEntity instanceof Player player) {
-                if (!player.hasInfiniteMaterials()) {
+                if (!player.getAbilities().instabuild) {
                     itemStack.shrink(1);
                     ItemStack itemStack2 = new ItemStack(Items.BUCKET);
                     if (!player.getInventory().add(itemStack2)) {

@@ -40,7 +40,7 @@ public class WreathInteractions implements UseBlockCallback {
 
     private static void shearDamageSound(Level level, BlockPos pos, Player player, InteractionHand hand) {
         level.playSound(null, pos, SoundEvents.SNOW_GOLEM_SHEAR, player.getSoundSource(), 1.0F, 1.0F);
-        player.getItemInHand(hand).hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+        player.getItemInHand(hand).hurtAndBreak(1, player, (entity) -> entity.setItemInHand(hand, ItemStack.EMPTY));
     }
 
     @Override

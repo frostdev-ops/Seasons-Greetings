@@ -26,7 +26,7 @@ public class GingerbreadManItem extends Item {
             GingerbreadMan gingerbreadMan = SGEntityType.GINGERBREAD_MAN.create(context.getLevel());
             assert gingerbreadMan != null;
 
-            gingerbreadMan.setTame(true, true);
+            gingerbreadMan.setTame(true);
             gingerbreadMan.setOwnerUUID(Objects.requireNonNull(context.getPlayer()).getUUID());
             gingerbreadMan.setPos(context.getClickLocation());
             context.getLevel().addFreshEntity(gingerbreadMan);

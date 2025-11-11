@@ -38,7 +38,7 @@ public class SnowGolemNosesLayer extends RenderLayer<SnowGolem, SnowGolemModel<S
         ItemStack itemStack = snowGolem.getItemBySlot(EquipmentSlot.LEGS);
         if (TEXTURE_LOCATION.containsKey(itemStack.getItem())) {
             VertexConsumer vertexConsumer = multiBufferSource.getBuffer(RenderType.entityCutout(TEXTURE_LOCATION.get(itemStack.getItem())));
-            this.getParentModel().renderToBuffer(poseStack, vertexConsumer, i, OverlayTexture.NO_OVERLAY);
+            this.getParentModel().renderToBuffer(poseStack, vertexConsumer, i, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
         }
     }
 }

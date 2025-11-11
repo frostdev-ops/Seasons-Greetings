@@ -27,7 +27,7 @@ public class SGPotions {
 //    public static final Potion METAMORPHOSIS = register("metamorphosis", new Potion(new MobEffectInstance(SeasonsGreetingsEffects.METAMORPHOSIS, 200)));
 
     private static Potion register(String string, Potion potion) {
-        return Registry.register(BuiltInRegistries.POTION, ResourceLocation.withDefaultNamespace(string), potion);
+        return Registry.register(BuiltInRegistries.POTION, new ResourceLocation("minecraft", string), potion);
     }
 
     public static void registerPotions() {

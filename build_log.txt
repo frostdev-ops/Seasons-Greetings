@@ -1,0 +1,121 @@
+
+> Configure project :
+Fabric Loom: 1.8.13
+
+> Task :compileJava FAILED
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:21: error: cannot find symbol
+                    .saturation(0.3f)
+                    ^
+  symbol:   method saturation(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:27: error: cannot find symbol
+                    .saturation(0.1f)
+                    ^
+  symbol:   method saturation(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:33: error: cannot find symbol
+                    .saturationModifier(0.1f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:41: error: cannot find symbol
+                    .saturationModifier(0.1f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:48: error: cannot find symbol
+                    .saturationModifier(0.1f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:55: error: cannot find symbol
+                    .saturationModifier(0.3f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:62: error: cannot find symbol
+                    .saturationModifier(0.3f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:70: error: cannot find symbol
+                    .saturationModifier(0.3f)
+                    ^
+  symbol:   method saturationModifier(float)
+  location: class Builder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGBlocks.java:18: error: cannot find symbol
+    public static final Block MILK_CAULDRON = registerBlock("milk_cauldron", new MilkCauldronBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON), null));
+                                                                                                                   ^
+  symbol:   method ofFullCopy(Block)
+  location: class Properties
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGBlocks.java:19: error: cannot find symbol
+    public static final Block HOT_COCOA_CAULDRON = registerBlock("hot_cocoa_cauldron", new HotCocoaCauldronBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON), null));
+                                                                                                                                 ^
+  symbol:   method ofFullCopy(Block)
+  location: class Properties
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGBlocks.java:20: error: cannot find symbol
+    public static final Block EGGNOG_CAULDRON = registerBlock("eggnog_cauldron", new EggnogCauldronBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON), null));
+                                                                                                                         ^
+  symbol:   method ofFullCopy(Block)
+  location: class Properties
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGBlocks.java:69: error: incompatible types: BlockSetType cannot be converted to Properties
+    public static final Block GINGERBREAD_DOOR = registerBlock("gingerbread_door", new DoorBlock(BlockSetType.OAK, gingerbreadProperties.noOcclusion().pushReaction(PushReaction.DESTROY)));
+                                                                                                             ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGBlocks.java:70: error: incompatible types: BlockSetType cannot be converted to Properties
+    public static final Block GINGERBREAD_TRAPDOOR = registerBlock("gingerbread_trapdoor", new TrapDoorBlock(BlockSetType.OAK, gingerbreadProperties.noOcclusion().pushReaction(PushReaction.DESTROY)));
+                                                                                                                         ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/model/GingerbreadManModel.java:40: error: incompatible types: CoreGeoBone cannot be converted to GeoBone
+        GeoBone root = this.getAnimationProcessor().getBone("rootRot");
+                                                           ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/model/ChristmasHatModel.java:37: error: incompatible types: CoreGeoBone cannot be converted to GeoBone
+        GeoBone hatTip = this.getAnimationProcessor().getBone("poof");
+                                                             ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/model/ChristmasHatModel.java:38: error: incompatible types: CoreGeoBone cannot be converted to GeoBone
+        GeoBone hatBase = this.getAnimationProcessor().getBone("root");
+                                                              ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/layers/ChristmasHatOverlay.java:25: error: method reRender in interface GeoRenderer<T> cannot be applied to given types;
+        getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, armorRenderType,
+                     ^
+  required: BakedGeoModel,PoseStack,MultiBufferSource,ChristmasHatItem,RenderType,VertexConsumer,float,int,int,float,float,float,float
+  found:    BakedGeoModel,PoseStack,MultiBufferSource,ChristmasHatItem,RenderType,VertexConsumer,float,int,int,int
+  reason: actual and formal argument lists differ in length
+  where T is a type-variable:
+    T extends GeoAnimatable declared in interface GeoRenderer
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/layers/SnowGolemDecorLayer.java:62: error: method renderToBuffer in class HierarchicalModel<E> cannot be applied to given types;
+            this.getParentModel().renderToBuffer(poseStack, vertexConsumer, i, OverlayTexture.NO_OVERLAY);
+                                 ^
+  required: PoseStack,VertexConsumer,int,int,float,float,float,float
+  found:    PoseStack,VertexConsumer,int,int
+  reason: actual and formal argument lists differ in length
+  where E is a type-variable:
+    E extends Entity declared in class HierarchicalModel
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/layers/SnowGolemNosesLayer.java:41: error: method renderToBuffer in class HierarchicalModel<E> cannot be applied to given types;
+            this.getParentModel().renderToBuffer(poseStack, vertexConsumer, i, OverlayTexture.NO_OVERLAY);
+                                 ^
+  required: PoseStack,VertexConsumer,int,int,float,float,float,float
+  found:    PoseStack,VertexConsumer,int,int
+  reason: actual and formal argument lists differ in length
+  where E is a type-variable:
+    E extends Entity declared in class HierarchicalModel
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/ChristmasHatRenderer.java:22: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+20 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 803ms
+1 actionable task: 1 executed

@@ -15,9 +15,9 @@ public class SGBlocks {
 
     // WHITE, LIGHT GRAY, GRAY, BLACK, BROWN, RED, ORANGE, YELLOW, LIME, GREEN, CYAN, LIGHT BLUE, BLUE, PURPLE, MAGENTA, PINK
 
-    public static final Block MILK_CAULDRON = registerBlock("milk_cauldron", new MilkCauldronBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON), null));
-    public static final Block HOT_COCOA_CAULDRON = registerBlock("hot_cocoa_cauldron", new HotCocoaCauldronBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON), null));
-    public static final Block EGGNOG_CAULDRON = registerBlock("eggnog_cauldron", new EggnogCauldronBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON), null));
+    public static final Block MILK_CAULDRON = registerBlock("milk_cauldron", new MilkCauldronBlock(Block.Properties.copy(Blocks.CAULDRON)));
+    public static final Block HOT_COCOA_CAULDRON = registerBlock("hot_cocoa_cauldron", new HotCocoaCauldronBlock(Block.Properties.copy(Blocks.CAULDRON)));
+    public static final Block EGGNOG_CAULDRON = registerBlock("eggnog_cauldron", new EggnogCauldronBlock(Block.Properties.copy(Blocks.CAULDRON)));
 
     public static final Block WREATH = registerBlock("wreath", new WreathBlock(Block.Properties.of().instabreak().noCollission().noOcclusion().sound(SoundType.AZALEA_LEAVES).lightLevel(WreathBlock.litBlockEmission(10))));
 
@@ -66,8 +66,8 @@ public class SGBlocks {
     public static final Block GINGERBREAD_SHINGLES = registerBlock("gingerbread_shingles", new Block(gingerbreadProperties));
     public static final Block GINGERBREAD_SHINGLE_STAIRS = registerBlock("gingerbread_shingle_stairs", new StairBlock(GINGERBREAD_SHINGLES.defaultBlockState(), gingerbreadProperties));
     public static final Block GINGERBREAD_SHINGLE_SLAB = registerBlock("gingerbread_shingle_slab", new SlabBlock(gingerbreadProperties));
-    public static final Block GINGERBREAD_DOOR = registerBlock("gingerbread_door", new DoorBlock(BlockSetType.OAK, gingerbreadProperties.noOcclusion().pushReaction(PushReaction.DESTROY)));
-    public static final Block GINGERBREAD_TRAPDOOR = registerBlock("gingerbread_trapdoor", new TrapDoorBlock(BlockSetType.OAK, gingerbreadProperties.noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final Block GINGERBREAD_DOOR = registerBlock("gingerbread_door", new DoorBlock(gingerbreadProperties.noOcclusion().pushReaction(PushReaction.DESTROY), BlockSetType.OAK));
+    public static final Block GINGERBREAD_TRAPDOOR = registerBlock("gingerbread_trapdoor", new TrapDoorBlock(gingerbreadProperties.noOcclusion().pushReaction(PushReaction.DESTROY), BlockSetType.OAK));
 
     public static final BlockBehaviour.Properties icingProperties = Block.Properties.of().strength(0.3F).sound(SGSoundEvents.CANDY_BLOCK);
     public static final Block ICING_BLOCK = registerBlock("icing_block", new Block(icingProperties));

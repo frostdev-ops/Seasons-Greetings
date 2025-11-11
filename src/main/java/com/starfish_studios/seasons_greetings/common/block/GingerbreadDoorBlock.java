@@ -4,7 +4,8 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 
 public class GingerbreadDoorBlock extends DoorBlock {
+    // 1.20.1: DoorBlock constructor has parameters swapped (properties, blockSetType)
     public GingerbreadDoorBlock(BlockSetType blockSetType, Properties properties) {
-        super(blockSetType, properties);
+        super(properties, blockSetType);
     }
 }

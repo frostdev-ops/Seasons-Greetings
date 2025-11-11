@@ -90,17 +90,17 @@ public class IcicleBlock extends Block implements Fallable, SimpleWaterloggedBlo
     }
 
     @Override
-    protected @NotNull FluidState getFluidState(BlockState blockState) {
+    public @NotNull FluidState getFluidState(BlockState blockState) {
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
     @Override
-    protected @NotNull VoxelShape getOcclusionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+    public @NotNull VoxelShape getOcclusionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
         return Shapes.empty();
     }
 
     @Override
-    protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+    public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         DripstoneThickness icicleThickness = blockState.getValue(THICKNESS);
         VoxelShape voxelShape;
         if (icicleThickness == DripstoneThickness.TIP_MERGE) {
@@ -123,11 +123,11 @@ public class IcicleBlock extends Block implements Fallable, SimpleWaterloggedBlo
         return voxelShape.move(vec3.x, 0.0, vec3.z);
     }
 
-    protected boolean isCollisionShapeFullBlock(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+    public boolean isCollisionShapeFullBlock(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
         return false;
     }
 
-    protected float getMaxHorizontalOffset() {
+    public float getMaxHorizontalOffset() {
         return 0.125F;
     }
 
@@ -152,11 +152,11 @@ public class IcicleBlock extends Block implements Fallable, SimpleWaterloggedBlo
         return direction2;
     }
 
-    protected boolean canSurvive(BlockState blockState, LevelReader levelReader, BlockPos blockPos) {
+    public boolean canSurvive(BlockState blockState, LevelReader levelReader, BlockPos blockPos) {
         return isValidIceiclePlacement(levelReader, blockPos, blockState.getValue(TIP_DIRECTION));
     }
 
-    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
+    public @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
         if (blockState.getValue(WATERLOGGED)) {
             levelAccessor.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
         }
@@ -183,10 +183,11 @@ public class IcicleBlock extends Block implements Fallable, SimpleWaterloggedBlo
         }
     }
 
-    protected void onProjectileHit(Level level, BlockState blockState, BlockHitResult blockHitResult, Projectile projectile) {
+    public void onProjectileHit(Level level, BlockState blockState, BlockHitResult blockHitResult, Projectile projectile) {
         if (!level.isClientSide) {
             BlockPos blockPos = blockHitResult.getBlockPos();
-            if (projectile.mayInteract(level, blockPos) && projectile.mayBreak(level)) {
+            // 1.20.1: mayInteract and mayBreak methods don't exist - just check velocity
+            if (projectile.getDeltaMovement().length() >= MIN_TRIDENT_VELOCITY_TO_BREAK_DRIPSTONE) {
                 level.destroyBlock(blockPos, true);
             }
         }
@@ -210,7 +211,7 @@ public class IcicleBlock extends Block implements Fallable, SimpleWaterloggedBlo
         }
     }
 
-    protected void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
+    public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
         if (isUp(blockState) && !this.canSurvive(blockState, serverLevel, blockPos)) {
             serverLevel.destroyBlock(blockPos, true);
         } else {
