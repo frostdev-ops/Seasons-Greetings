@@ -10,7 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -33,8 +33,10 @@ public class AbstractCauldronBlockMixin extends Block {
         super(properties);
     }
 
-    @Inject(at = @At("HEAD"), method = "useItemOn", cancellable = true)
-    public void sg$useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult, CallbackInfoReturnable<ItemInteractionResult> cir) {
+    @Inject(at = @At("HEAD"), method = "use", cancellable = true)
+    public void sg$use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult, CallbackInfoReturnable<InteractionResult> cir) {
+        ItemStack itemStack = player.getItemInHand(interactionHand);
+
         if (blockState.is(Blocks.CAULDRON)) {
             if (itemStack.is(SGTags.SGItemTags.MILK)) {
                 level.setBlockAndUpdate(blockPos, SGBlocks.MILK_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
@@ -45,7 +47,7 @@ public class AbstractCauldronBlockMixin extends Block {
                     }
                 }
                 level.playSound(player, blockPos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-                cir.setReturnValue(ItemInteractionResult.sidedSuccess(level.isClientSide));
+                cir.setReturnValue(InteractionResult.sidedSuccess(level.isClientSide));
             }
         }
     }

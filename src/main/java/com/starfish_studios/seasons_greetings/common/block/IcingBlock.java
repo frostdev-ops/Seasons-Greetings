@@ -1,6 +1,5 @@
 package com.starfish_studios.seasons_greetings.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -40,11 +39,6 @@ public class IcingBlock extends FaceAttachedHorizontalDirectionalBlock {
                 .setValue(LAYERS, 0)
                 .setValue(FACING, Direction.NORTH)
                 .setValue(FACE, AttachFace.FLOOR));
-    }
-
-    @Override
-    protected MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-        return null;
     }
 
     @Override

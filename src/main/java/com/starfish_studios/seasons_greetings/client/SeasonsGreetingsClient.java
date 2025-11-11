@@ -19,15 +19,12 @@ import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.block.Blocks;
-import software.bernie.geckolib.util.Color;
-
-import java.util.Objects;
 
 import static com.starfish_studios.seasons_greetings.SeasonsGreetings.getColor;
 
@@ -42,8 +39,19 @@ public class SeasonsGreetingsClient  implements ClientModInitializer {
         registerParticles();
         registerEntityModelLayers();
 
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) ->
-                        tintIndex > 0 ? -1 : DyedItemColor.getOrDefault(stack, getColor(Color.WHITE.argbInt())),
+        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
+                    if (tintIndex > 0) {
+                        return -1;
+                    }
+                    CompoundTag tag = stack.getTag();
+                    if (tag != null && tag.contains("display", 10)) {
+                        CompoundTag display = tag.getCompound("display");
+                        if (display.contains("color", 99)) {
+                            return display.getInt("color");
+                        }
+                    }
+                    return getColor(0xFFFFFFFF); // White color in ARGB format
+                },
                 SGItems.CHRISTMAS_HAT
         );
 
@@ -58,14 +66,13 @@ public class SeasonsGreetingsClient  implements ClientModInitializer {
 
 
     private static void registerGiftBoxProperties(Item item) {
-        for (int i = 0; i < 16; i++) {
-            ItemProperties.register(item, ResourceLocation.fromNamespaceAndPath(SeasonsGreetings.MOD_ID, "bow_color"), (stack, world, entity, num) -> {
-                if (stack.has(DataComponents.BASE_COLOR)) {
-                    return (float) Objects.requireNonNull(stack.get(DataComponents.BASE_COLOR)).getId() / 15;
-                }
-                return 0;
-            });
-        }
+        ItemProperties.register(item, new ResourceLocation(SeasonsGreetings.MOD_ID, "bow_color"), (stack, world, entity, num) -> {
+            CompoundTag tag = stack.getTag();
+            if (tag != null && tag.contains("BowColor")) {
+                return (float) tag.getByte("BowColor") / 15.0F;
+            }
+            return 0;
+        });
     }
 
     private static void registerAllGiftBoxProperties() {

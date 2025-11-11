@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class WarmMilkItem extends Item {
@@ -27,7 +28,7 @@ public class WarmMilkItem extends Item {
     private static final int DRINK_DURATION = 40;
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("effect.seasonsgreetings.cozy")
                 .append(" (00:30)")
                 .withStyle(ChatFormatting.BLUE));

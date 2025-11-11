@@ -4,7 +4,6 @@ import com.starfish_studios.seasons_greetings.registry.SGEffects;
 import com.starfish_studios.seasons_greetings.registry.SGSoundEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -13,12 +12,12 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,30 +31,30 @@ public class HotCocoaBucketItem extends Item {
     private static final int DRINK_DURATION = 40;
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("effect.seasonsgreetings.cozy")
                 .append(" (08:00)")
                 .withStyle(ChatFormatting.BLUE));
     }
 
     public void removeAllNegativeEffects(LivingEntity livingEntity) {
-        List<Holder<MobEffect>> negativeEffects = new ArrayList<>();
+        List<MobEffect> negativeEffects = new ArrayList<>();
 
         for (MobEffectInstance effectInstance : livingEntity.getActiveEffects()) {
-            Holder<MobEffect> effectHolder = effectInstance.getEffect();
+            MobEffect effect = effectInstance.getEffect();
 
-            if (isNegativeEffect(effectHolder)) {
-                negativeEffects.add(effectHolder);
+            if (isNegativeEffect(effect)) {
+                negativeEffects.add(effect);
             }
         }
 
-        for (Holder<MobEffect> effectHolder : negativeEffects) {
-            livingEntity.removeEffect(effectHolder);
+        for (MobEffect effect : negativeEffects) {
+            livingEntity.removeEffect(effect);
         }
     }
 
-    private boolean isNegativeEffect(Holder<MobEffect> effectHolder) {
-        return !effectHolder.value().isBeneficial();
+    private boolean isNegativeEffect(MobEffect effect) {
+        return !effect.isBeneficial();
     }
 
 

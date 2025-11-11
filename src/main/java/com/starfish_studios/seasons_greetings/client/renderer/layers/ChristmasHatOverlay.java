@@ -11,7 +11,6 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
-import software.bernie.geckolib.util.Color;
 
 public class ChristmasHatOverlay extends GeoRenderLayer<ChristmasHatItem> {
     private static final ResourceLocation TEXTURE = SeasonsGreetings.id("textures/models/armor/christmas_hat_overlay.png");
@@ -24,6 +23,6 @@ public class ChristmasHatOverlay extends GeoRenderLayer<ChristmasHatItem> {
     public void render(PoseStack poseStack, ChristmasHatItem animatable, BakedGeoModel bakedModel, @Nullable RenderType renderType, MultiBufferSource bufferSource, @Nullable VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
         RenderType armorRenderType = RenderType.armorCutoutNoCull(TEXTURE);
         getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, armorRenderType,
-                bufferSource.getBuffer(armorRenderType), partialTick, packedLight, packedOverlay, Color.WHITE.argbInt());
+                bufferSource.getBuffer(armorRenderType), partialTick, packedLight, packedOverlay, 0xFFFFFFFF); // White color in ARGB format
     }
 }

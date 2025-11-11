@@ -1,6 +1,5 @@
 package com.starfish_studios.seasons_greetings.common.block;
 
-import com.mojang.serialization.MapCodec;
 import com.starfish_studios.seasons_greetings.SGConfig;
 import com.starfish_studios.seasons_greetings.registry.*;
 import net.fabricmc.fabric.api.block.BlockPickInteractionAware;
@@ -13,7 +12,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -31,19 +29,118 @@ import org.jetbrains.annotations.NotNull;
 
 public class MilkCauldronBlock extends AbstractCauldronBlock implements BlockPickInteractionAware {
 
-    @SuppressWarnings("all")
-    @Override
-    protected @NotNull MapCodec<? extends AbstractCauldronBlock> codec() {
-        return null;
-    }
-
-    public MilkCauldronBlock(Properties properties, CauldronInteraction.InteractionMap interactionMap) {
-        super(properties, interactionMap);
-        this.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3);
+    public MilkCauldronBlock(Properties properties) {
+        super(properties, CauldronInteraction.WATER);
+        this.registerDefaultState(this.stateDefinition.any().setValue(LayeredCauldronBlock.LEVEL, 3));
     }
 
     @Override
-    protected @NotNull InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
+    public @NotNull InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        ItemStack itemStack = player.getItemInHand(interactionHand);
+
+        if (itemStack.is(Items.BUCKET) && blockState.getValue(LayeredCauldronBlock.LEVEL) == 3 && level.getBlockState(blockPos.below()).is(SGTags.SGBlockTags.HEAT_SOURCES)) {
+            if (SGConfig.warningPings && !SGConfig.calmerWarnings) {
+                player.playSound(SoundEvents.ARROW_HIT_PLAYER, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
+
+                player.displayClientMessage(Component.literal("[!] ")
+                        .append(Component.translatable("block.seasons_greetings.warm_milk_cauldron.bucket"))
+                        .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.ITALIC), true);
+                player.swing(interactionHand);
+            } else if (SGConfig.calmerWarnings) {
+                player.displayClientMessage(Component.translatable("block.seasons_greetings.warm_milk_cauldron.bucket"), true);
+            } else {
+                return InteractionResult.PASS;
+            }
+            player.swing(interactionHand);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        else if (itemStack.is(Items.BUCKET) && blockState.getValue(LayeredCauldronBlock.LEVEL) == 3 && !level.getBlockState(blockPos.below()).is(SGTags.SGBlockTags.HEAT_SOURCES)) {
+            level.setBlockAndUpdate(blockPos, Blocks.CAULDRON.defaultBlockState());
+            if (!player.isCreative()) {
+                itemStack.shrink(1);
+                if (!player.getInventory().add(new ItemStack(Items.MILK_BUCKET))) {
+                    player.drop(new ItemStack(Items.MILK_BUCKET), false);
+                }
+            } else
+            if (player.isCreative() && !player.getInventory().contains(new ItemStack(Items.MILK_BUCKET))) {
+                if (!player.getInventory().add(new ItemStack(Items.MILK_BUCKET))) {
+                    player.drop(new ItemStack(Items.MILK_BUCKET), false);
+                }
+            }
+
+            player.playSound(SoundEvents.BUCKET_FILL, 1.0F, 1.0F);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        if (itemStack.is(Items.MILK_BUCKET) && blockState.getValue(LayeredCauldronBlock.LEVEL) < 3) {
+            level.setBlockAndUpdate(blockPos, blockState.setValue(LayeredCauldronBlock.LEVEL, 3));
+            if (!player.isCreative()) {
+                itemStack.shrink(1);
+                if (!player.getInventory().add(new ItemStack(Items.BUCKET))) {
+                    player.drop(new ItemStack(Items.BUCKET), false);
+                }
+            }
+            player.playSound(SoundEvents.BUCKET_EMPTY, 1.0F, 1.0F);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        else if (itemStack.is(Items.GLASS_BOTTLE) && !level.getBlockState(blockPos.below()).is(SGTags.SGBlockTags.HEAT_SOURCES)) {
+            if (SGConfig.warningPings && !SGConfig.calmerWarnings) {
+                player.playSound(SoundEvents.ARROW_HIT_PLAYER, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
+
+                player.displayClientMessage(Component.literal("[!] ")
+                        .append(Component.translatable("block.seasons_greetings.warm_milk_cauldron.bottle"))
+                        .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.ITALIC), true);
+                player.swing(interactionHand);
+            }
+            else if (SGConfig.calmerWarnings) {
+                player.displayClientMessage(Component.translatable("block.seasons_greetings.warm_milk_cauldron.bottle"), true);
+            } else {
+                return InteractionResult.PASS;
+            }
+            player.swing(interactionHand);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        else if (itemStack.is(Items.GLASS_BOTTLE) && level.getBlockState(blockPos.below()).is(SGTags.SGBlockTags.HEAT_SOURCES)) {
+            if (blockState.getValue(LayeredCauldronBlock.LEVEL) == 1) {
+                level.setBlockAndUpdate(blockPos, Blocks.CAULDRON.defaultBlockState());
+                if (!player.isCreative()) {
+                    itemStack.shrink(1);
+                }
+                if (!player.getInventory().add(new ItemStack(SGItems.WARM_MILK))) {
+                    player.drop(new ItemStack(SGItems.WARM_MILK), false);
+                }
+                player.playSound(SoundEvents.BOTTLE_FILL, 1.0F, 1.0F);
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            } else if (blockState.getValue(LayeredCauldronBlock.LEVEL) > 1) {
+                level.setBlockAndUpdate(blockPos, blockState.setValue(LayeredCauldronBlock.LEVEL, blockState.getValue(LayeredCauldronBlock.LEVEL) - 1));
+                if (!player.isCreative()) {
+                    itemStack.shrink(1);
+                    if (!player.getInventory().add(new ItemStack(SGItems.WARM_MILK))) {
+                        player.drop(new ItemStack(SGItems.WARM_MILK), false);
+                    }
+                }
+                player.playSound(SoundEvents.BOTTLE_FILL, 1.0F, 1.0F);
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
+
+            else if (itemStack.is(SGItems.WARM_MILK)) {
+                if (blockState.getValue(LayeredCauldronBlock.LEVEL) < 3) {
+                    level.setBlockAndUpdate(blockPos, blockState.setValue(LayeredCauldronBlock.LEVEL, blockState.getValue(LayeredCauldronBlock.LEVEL) + 1));
+                    if (!player.isCreative()) {
+                        itemStack.shrink(1);
+                        if (!player.getInventory().add(new ItemStack(Items.GLASS_BOTTLE))) {
+                            player.drop(new ItemStack(Items.GLASS_BOTTLE), false);
+                        }
+                    }
+                    player.playSound(SoundEvents.BOTTLE_EMPTY, 1.0F, 1.0F);
+                    return InteractionResult.sidedSuccess(level.isClientSide);
+                }
+            }
+        }
+
         return InteractionResult.PASS;
     }
 
@@ -92,127 +189,6 @@ public class MilkCauldronBlock extends AbstractCauldronBlock implements BlockPic
                 SGSoundEvents.MILK_CAULDRON_BUBBLE, SoundSource.BLOCKS, 0.3F, 1.0F + level.random.nextFloat() * 0.2F, false);
             }
         }
-    }
-
-    @Override
-    protected @NotNull ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
-
-        if (itemStack.is(Items.BUCKET) && blockState.getValue(LayeredCauldronBlock.LEVEL) == 3 && level.getBlockState(blockPos.below()).is(SGTags.SGBlockTags.HEAT_SOURCES)) {
-            if (SGConfig.warningPings && !SGConfig.calmerWarnings) {
-                player.playSound(SoundEvents.ARROW_HIT_PLAYER, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
-
-                player.displayClientMessage(Component.literal("[!] ")
-                        .append(Component.translatable("block.seasons_greetings.warm_milk_cauldron.bucket"))
-                        .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.ITALIC), true);
-                player.swing(interactionHand);
-            } else if (SGConfig.calmerWarnings) {
-                player.displayClientMessage(Component.translatable("block.seasons_greetings.warm_milk_cauldron.bucket"), true);
-            } else {
-                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-            }
-            player.swing(interactionHand);
-        }
-
-        else if (itemStack.is(Items.BUCKET) && blockState.getValue(LayeredCauldronBlock.LEVEL) == 3 && !level.getBlockState(blockPos.below()).is(SGTags.SGBlockTags.HEAT_SOURCES)) {
-            level.setBlockAndUpdate(blockPos, Blocks.CAULDRON.defaultBlockState());
-            if (!player.isCreative()) {
-                itemStack.shrink(1);
-                if (!player.getInventory().add(new ItemStack(Items.MILK_BUCKET))) {
-                    player.drop(new ItemStack(Items.MILK_BUCKET), false);
-                }
-            } else
-            if (player.isCreative() && !player.getInventory().contains(new ItemStack(Items.MILK_BUCKET))) {
-                if (!player.getInventory().add(new ItemStack(Items.MILK_BUCKET))) {
-                    player.drop(new ItemStack(Items.MILK_BUCKET), false);
-                }
-            }
-
-            player.playSound(SoundEvents.BUCKET_FILL, 1.0F, 1.0F);
-            return ItemInteractionResult.SUCCESS;
-        }
-
-        if (itemStack.is(Items.MILK_BUCKET) && blockState.getValue(LayeredCauldronBlock.LEVEL) < 3) {
-            level.setBlockAndUpdate(blockPos, blockState.setValue(LayeredCauldronBlock.LEVEL, 3));
-            if (!player.isCreative()) {
-                itemStack.shrink(1);
-                if (!player.getInventory().add(new ItemStack(Items.BUCKET))) {
-                    player.drop(new ItemStack(Items.BUCKET), false);
-                }
-            }
-            player.playSound(SoundEvents.BUCKET_EMPTY, 1.0F, 1.0F);
-            return ItemInteractionResult.SUCCESS;
-        }
-
-        else if (itemStack.is(Items.GLASS_BOTTLE) && !level.getBlockState(blockPos.below()).is(SGTags.SGBlockTags.HEAT_SOURCES)) {
-            if (SGConfig.warningPings && !SGConfig.calmerWarnings) {
-                player.playSound(SoundEvents.ARROW_HIT_PLAYER, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
-
-                player.displayClientMessage(Component.literal("[!] ")
-                        .append(Component.translatable("block.seasons_greetings.warm_milk_cauldron.bottle"))
-                        .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.ITALIC), true);
-                player.swing(interactionHand);
-            }
-            else if (SGConfig.calmerWarnings) {
-                player.displayClientMessage(Component.translatable("block.seasons_greetings.warm_milk_cauldron.bottle"), true);
-            } else {
-                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-            }
-            player.swing(interactionHand);
-        }
-
-        else if (itemStack.is(Items.GLASS_BOTTLE) && level.getBlockState(blockPos.below()).is(SGTags.SGBlockTags.HEAT_SOURCES)) {
-            if (blockState.getValue(LayeredCauldronBlock.LEVEL) == 1) {
-                level.setBlockAndUpdate(blockPos, Blocks.CAULDRON.defaultBlockState());
-                if (!player.isCreative()) {
-                    itemStack.shrink(1);
-                }
-                if (!player.getInventory().add(new ItemStack(SGItems.WARM_MILK))) {
-                    player.drop(new ItemStack(SGItems.WARM_MILK), false);
-                }
-                player.playSound(SoundEvents.BOTTLE_FILL, 1.0F, 1.0F);
-                return ItemInteractionResult.SUCCESS;
-            } else if (blockState.getValue(LayeredCauldronBlock.LEVEL) > 1) {
-                level.setBlockAndUpdate(blockPos, blockState.setValue(LayeredCauldronBlock.LEVEL, blockState.getValue(LayeredCauldronBlock.LEVEL) - 1));
-                if (!player.isCreative()) {
-                    itemStack.shrink(1);
-                    if (!player.getInventory().add(new ItemStack(SGItems.WARM_MILK))) {
-                        player.drop(new ItemStack(SGItems.WARM_MILK), false);
-                    }
-                }
-                player.playSound(SoundEvents.BOTTLE_FILL, 1.0F, 1.0F);
-                return ItemInteractionResult.SUCCESS;
-            }
-
-            else if (itemStack.is(SGItems.WARM_MILK)) {
-                if (blockState.getValue(LayeredCauldronBlock.LEVEL) < 3) {
-                    level.setBlockAndUpdate(blockPos, blockState.setValue(LayeredCauldronBlock.LEVEL, blockState.getValue(LayeredCauldronBlock.LEVEL) + 1));
-                    if (!player.isCreative()) {
-                        itemStack.shrink(1);
-                        if (!player.getInventory().add(new ItemStack(Items.GLASS_BOTTLE))) {
-                            player.drop(new ItemStack(Items.GLASS_BOTTLE), false);
-                        }
-                    }
-                    player.playSound(SoundEvents.BOTTLE_EMPTY, 1.0F, 1.0F);
-                    return ItemInteractionResult.SUCCESS;
-                }
-            }
-
-//            else if (itemStack.is(SGItems.WARM_MILK_BUCKET)) {
-//                if (blockState.getValue(LayeredCauldronBlock.LEVEL) < 3) {
-//                    level.setBlockAndUpdate(blockPos, blockState.setValue(LayeredCauldronBlock.LEVEL, 3));
-//                    if (!player.isCreative()) {
-//                        itemStack.shrink(1);
-//                        if (!player.getInventory().add(new ItemStack(Items.BUCKET))) {
-//                            player.drop(new ItemStack(Items.BUCKET), false);
-//                        }
-//                    }
-//                    player.playSound(SoundEvents.BUCKET_EMPTY, 1.0F, 1.0F);
-//                    return ItemInteractionResult.SUCCESS;
-//                }
-//            }
-        }
-
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override

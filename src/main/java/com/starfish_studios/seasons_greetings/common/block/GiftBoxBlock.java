@@ -1,8 +1,6 @@
 package com.starfish_studios.seasons_greetings.common.block;
 
 import com.google.common.collect.Maps;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.starfish_studios.seasons_greetings.common.block.entity.GiftBoxBlockEntity;
 import com.starfish_studios.seasons_greetings.registry.SGBlockEntityType;
 import com.starfish_studios.seasons_greetings.registry.SGBlocks;
@@ -10,7 +8,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.stats.Stats;
@@ -21,7 +19,6 @@ import net.minecraft.world.entity.monster.piglin.PiglinAi;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -46,14 +43,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 public class GiftBoxBlock extends BaseEntityBlock {
-    public static final MapCodec<GiftBoxBlock> CODEC = RecordCodecBuilder.mapCodec((instance) 
-            -> instance.group(DyeColor.CODEC.optionalFieldOf("color").forGetter((giftBoxBlock) 
-            -> Optional.ofNullable(giftBoxBlock.color)), propertiesCodec()).apply(instance, (optional, properties) 
-            -> new GiftBoxBlock(optional.orElse(null), properties)));
-    
     private static final Component UNKNOWN_CONTENTS = Component.translatable("container.giftBox.unknownContents");
     private static final float OPEN_AABB_SIZE = 1.0F;
     private static final VoxelShape UP_OPEN_AABB = Block.box(0.0, 15.0, 0.0, 16.0, 16.0, 16.0);
@@ -75,10 +66,6 @@ public class GiftBoxBlock extends BaseEntityBlock {
     public static final EnumProperty<DyeColor> BOW = EnumProperty.create("bow", DyeColor.class);
     @Nullable
     private final DyeColor color;
-
-    public @NotNull MapCodec<GiftBoxBlock> codec() {
-        return CODEC;
-    }
 
     public GiftBoxBlock(@Nullable DyeColor dyeColor, BlockBehaviour.Properties properties) {
         super(properties);
@@ -124,7 +111,10 @@ public class GiftBoxBlock extends BaseEntityBlock {
 
                     ItemStack giftBoxItem = getColoredItemStack(dyeColor);
 
-                    giftBoxItem.set(DataComponents.BASE_COLOR, dyeColor);
+                    // Store bow color in NBT
+                    CompoundTag tag = giftBoxItem.getOrCreateTag();
+                    tag.putByte("BowColor", (byte) dyeColor.getId());
+
                     assert blockEntity != null;
                     blockEntity.applyComponentsFromItemStack(giftBoxItem);
 
@@ -158,8 +148,12 @@ public class GiftBoxBlock extends BaseEntityBlock {
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
-        if (blockPlaceContext.getItemInHand().has(DataComponents.BASE_COLOR)) {
-            return this.defaultBlockState().setValue(FACING, blockPlaceContext.getHorizontalDirection().getOpposite()).setValue(BOW, blockPlaceContext.getItemInHand().get(DataComponents.BASE_COLOR));
+        ItemStack itemStack = blockPlaceContext.getItemInHand();
+        CompoundTag tag = itemStack.getTag();
+
+        if (tag != null && tag.contains("BowColor")) {
+            DyeColor bowColor = DyeColor.byId(tag.getByte("BowColor"));
+            return this.defaultBlockState().setValue(FACING, blockPlaceContext.getHorizontalDirection().getOpposite()).setValue(BOW, bowColor);
         }
 
         return this.defaultBlockState().setValue(FACING, blockPlaceContext.getHorizontalDirection().getOpposite());
@@ -213,20 +207,29 @@ public class GiftBoxBlock extends BaseEntityBlock {
         }
     }
 
-    public void appendHoverText(ItemStack itemStack, Item.TooltipContext tooltipContext, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(itemStack, tooltipContext, list, tooltipFlag);
-        if (itemStack.has(DataComponents.CONTAINER_LOOT)) {
+    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
+        super.appendHoverText(itemStack, level, list, tooltipFlag);
+
+        CompoundTag tag = itemStack.getTag();
+        if (tag != null && tag.contains("LootTable", 8)) {
             list.add(UNKNOWN_CONTENTS);
         }
 
         int i = 0;
         int j = 0;
 
-        for (ItemStack itemStack2 : itemStack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyItems()) {
-            ++j;
-            if (i <= 4) {
-                ++i;
-                list.add(Component.translatable("container.giftBox.itemCount", itemStack2.getHoverName(), itemStack2.getCount()));
+        if (tag != null && tag.contains("Items", 9)) {
+            net.minecraft.nbt.ListTag itemsTag = tag.getList("Items", 10);
+            for (int k = 0; k < itemsTag.size(); ++k) {
+                CompoundTag itemTag = itemsTag.getCompound(k);
+                ItemStack itemStack2 = ItemStack.of(itemTag);
+                if (!itemStack2.isEmpty()) {
+                    ++j;
+                    if (i <= 4) {
+                        ++i;
+                        list.add(Component.translatable("container.giftBox.itemCount", itemStack2.getHoverName(), itemStack2.getCount()));
+                    }
+                }
             }
         }
 
@@ -266,7 +269,9 @@ public class GiftBoxBlock extends BaseEntityBlock {
     public @NotNull ItemStack getCloneItemStack(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
         ItemStack itemStack = super.getCloneItemStack(levelReader, blockPos, blockState);
         levelReader.getBlockEntity(blockPos, SGBlockEntityType.GIFT_BOX).ifPresent((giftBoxBlockEntity) -> {
-            itemStack.set(DataComponents.BASE_COLOR, DyeColor.byName(blockState.getValue(BOW).getName(), DyeColor.WHITE));
+            CompoundTag tag = itemStack.getOrCreateTag();
+            DyeColor bowColor = DyeColor.byName(blockState.getValue(BOW).getName(), DyeColor.WHITE);
+            tag.putByte("BowColor", (byte) bowColor.getId());
 
             giftBoxBlockEntity.saveToItem(itemStack, levelReader.registryAccess());
         });

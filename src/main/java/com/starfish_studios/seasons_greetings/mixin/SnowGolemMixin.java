@@ -85,9 +85,9 @@ public class SnowGolemMixin extends AbstractGolem {
     });
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
-    private void sg$defineSynchedData(SynchedEntityData.Builder builder, CallbackInfo ci) {
-        builder.define(STATIONARY, false);
-        builder.define(MELTED, false);
+    private void sg$defineSynchedData(CallbackInfo ci) {
+        this.entityData.define(STATIONARY, false);
+        this.entityData.define(MELTED, false);
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
@@ -219,7 +219,7 @@ public class SnowGolemMixin extends AbstractGolem {
             this.gameEvent(GameEvent.SHEAR, player);
             player.swing(interactionHand);
             if (!this.level().isClientSide && !player.isCreative()) {
-                itemStack.hurtAndBreak(1, player, getSlotForHand(interactionHand));
+                itemStack.hurtAndBreak(1, player, (p) -> p.setItemInHand(interactionHand, ItemStack.EMPTY));
             }
         }
         this.sg$playSound(SoundEvents.SNOW_GOLEM_SHEAR);
@@ -249,7 +249,7 @@ public class SnowGolemMixin extends AbstractGolem {
                     this.setMelted(true);
                     this.sg$playSound(SoundEvents.FLINTANDSTEEL_USE);
                     if (!player.isCreative()) {
-                        itemStack.hurtAndBreak(1, player, getSlotForHand(interactionHand));
+                        itemStack.hurtAndBreak(1, player, (p) -> p.setItemInHand(interactionHand, ItemStack.EMPTY));
                     }
                     if (this.isMelted()) {
                         player.displayClientMessage(Component.literal("Snow Golem no longer leaves Snow"), true);

@@ -8,9 +8,7 @@ import com.starfish_studios.seasons_greetings.SeasonsGreetings;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.Nullable;
 
 // This resource condition is used by the config, via MidnightLib, to check if blocks are enabled in the config.
 // If they are not, it will disable their recipes alongside MidnightLib hiding them from the creative tab.
@@ -37,7 +35,7 @@ public record RecipeLoadCondition(String configValue) implements ResourceConditi
     }
 
     @Override
-    public boolean test(@Nullable HolderLookup.Provider registryLookup) {
+    public boolean test() {
         return SGConfig.isConfigEnabled(configValue);
     }
 }

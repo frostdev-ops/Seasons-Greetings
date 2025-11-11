@@ -13,7 +13,7 @@ public class SeasonsGreetings implements ModInitializer {
 	public static final String MOD_ID = "seasonsgreetings";
 
 	public static ResourceLocation id(String name) {
-		return ResourceLocation.fromNamespaceAndPath(MOD_ID, name);
+		return new ResourceLocation(MOD_ID, name);
 	}
 
 	public static int getColor(int rgb) {

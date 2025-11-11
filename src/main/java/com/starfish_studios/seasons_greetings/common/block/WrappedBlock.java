@@ -1,6 +1,5 @@
 package com.starfish_studios.seasons_greetings.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -18,13 +17,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.function.ToIntFunction;
 
 public class WrappedBlock extends MultifaceBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<WrappedBlock> CODEC = simpleCodec(WrappedBlock::new);
     private static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private final MultifaceSpreader spreader = new MultifaceSpreader(this);
-
-    public @NotNull MapCodec<WrappedBlock> codec() {
-        return CODEC;
-    }
 
     public WrappedBlock(BlockBehaviour.Properties properties) {
         super(properties);

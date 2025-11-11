@@ -1,13 +1,12 @@
 package com.starfish_studios.seasons_greetings.common.crafting;
 
 import com.starfish_studios.seasons_greetings.common.block.GiftBoxBlock;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
@@ -19,12 +18,12 @@ public class GiftBoxColoring extends CustomRecipe {
         super(craftingBookCategory);
     }
 
-    public boolean matches(CraftingInput craftingInput, Level level) {
+    public boolean matches(CraftingContainer container, Level level) {
         int i = 0;
         int j = 0;
 
-        for(int k = 0; k < craftingInput.size(); ++k) {
-            ItemStack itemStack = craftingInput.getItem(k);
+        for(int k = 0; k < container.getContainerSize(); ++k) {
+            ItemStack itemStack = container.getItem(k);
             if (!itemStack.isEmpty()) {
                 if (Block.byItem(itemStack.getItem()) instanceof GiftBoxBlock) {
                     ++i;
@@ -45,12 +44,12 @@ public class GiftBoxColoring extends CustomRecipe {
         return i == 1 && j == 1;
     }
 
-    public @NotNull ItemStack assemble(CraftingInput craftingInput, HolderLookup.Provider provider) {
+    public @NotNull ItemStack assemble(CraftingContainer container) {
         ItemStack itemStack = ItemStack.EMPTY;
         DyeItem dyeItem = (DyeItem) Items.WHITE_DYE;
 
-        for(int i = 0; i < craftingInput.size(); ++i) {
-            ItemStack itemStack2 = craftingInput.getItem(i);
+        for(int i = 0; i < container.getContainerSize(); ++i) {
+            ItemStack itemStack2 = container.getItem(i);
             if (!itemStack2.isEmpty()) {
                 Item item = itemStack2.getItem();
                 if (Block.byItem(item) instanceof GiftBoxBlock) {

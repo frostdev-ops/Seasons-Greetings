@@ -8,7 +8,6 @@ import com.starfish_studios.seasons_greetings.registry.SGBlockEntityType;
 import com.starfish_studios.seasons_greetings.registry.SGSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -154,23 +153,23 @@ public class GiftBoxBlockEntity extends RandomizableContainerBlockEntity impleme
 
 
 
-    protected void loadAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
-        super.loadAdditional(compoundTag, provider);
-        this.loadFromTag(compoundTag, provider);
+    protected void loadAdditional(CompoundTag compoundTag) {
+        super.loadAdditional(compoundTag);
+        this.loadFromTag(compoundTag);
 
     }
 
-    protected void saveAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
-        super.saveAdditional(compoundTag, provider);
+    protected void saveAdditional(CompoundTag compoundTag) {
+        super.saveAdditional(compoundTag);
         if (!this.trySaveLootTable(compoundTag)) {
-            ContainerHelper.saveAllItems(compoundTag, this.itemStacks, false, provider);
+            ContainerHelper.saveAllItems(compoundTag, this.itemStacks, false);
         }
     }
 
-    public void loadFromTag(CompoundTag compoundTag, HolderLookup.Provider provider) {
+    public void loadFromTag(CompoundTag compoundTag) {
         this.itemStacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
         if (!this.tryLoadLootTable(compoundTag) && compoundTag.contains("Items", 9)) {
-            ContainerHelper.loadAllItems(compoundTag, this.itemStacks, provider);
+            ContainerHelper.loadAllItems(compoundTag, this.itemStacks);
         }
 
     }

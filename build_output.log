@@ -1,0 +1,473 @@
+Starting a Gradle Daemon, 1 incompatible Daemon could not be reused, use --status for details
+
+> Configure project :
+Fabric Loom: 1.8.13
+
+> Task :clean
+
+> Task :compileJava FAILED
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/AbstractCauldronBlockMixin.java:13: error: cannot find symbol
+import net.minecraft.world.ItemInteractionResult;
+                          ^
+  symbol:   class ItemInteractionResult
+  location: package net.minecraft.world
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/AbstractCauldronBlockMixin.java:37: error: cannot find symbol
+    public void sg$useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult, CallbackInfoReturnable<ItemInteractionResult> cir) {
+                                                                                                                                                                                                               ^
+  symbol:   class ItemInteractionResult
+  location: class AbstractCauldronBlockMixin
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:88: error: cannot find symbol
+    private void sg$defineSynchedData(SynchedEntityData.Builder builder, CallbackInfo ci) {
+                                                       ^
+  symbol:   class Builder
+  location: class SynchedEntityData
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/StringLightsRecipe.java:8: error: cannot find symbol
+import net.minecraft.world.item.crafting.CraftingInput;
+                                        ^
+  symbol:   class CraftingInput
+  location: package net.minecraft.world.item.crafting
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/StringLightsRecipe.java:24: error: cannot find symbol
+    public boolean matches(CraftingInput recipeInput, Level level) {
+                           ^
+  symbol:   class CraftingInput
+  location: class StringLightsRecipe
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/StringLightsRecipe.java:46: error: cannot find symbol
+    public @NotNull ItemStack assemble(CraftingInput recipeInput, HolderLookup.Provider provider) {
+                                       ^
+  symbol:   class CraftingInput
+  location: class StringLightsRecipe
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/GiftBoxColoring.java:10: error: cannot find symbol
+import net.minecraft.world.item.crafting.CraftingInput;
+                                        ^
+  symbol:   class CraftingInput
+  location: package net.minecraft.world.item.crafting
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/GiftBoxColoring.java:22: error: cannot find symbol
+    public boolean matches(CraftingInput craftingInput, Level level) {
+                           ^
+  symbol:   class CraftingInput
+  location: class GiftBoxColoring
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/GiftBoxColoring.java:48: error: cannot find symbol
+    public @NotNull ItemStack assemble(CraftingInput craftingInput, HolderLookup.Provider provider) {
+                                       ^
+  symbol:   class CraftingInput
+  location: class GiftBoxColoring
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/RecipeLoadCondition.java:8: error: cannot find symbol
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+                                                     ^
+  symbol:   class ResourceCondition
+  location: package net.fabricmc.fabric.api.resource.conditions.v1
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/RecipeLoadCondition.java:9: error: cannot find symbol
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+                                                     ^
+  symbol:   class ResourceConditionType
+  location: package net.fabricmc.fabric.api.resource.conditions.v1
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/RecipeLoadCondition.java:20: error: cannot find symbol
+public record RecipeLoadCondition(String configValue) implements ResourceCondition {
+                                                                 ^
+  symbol: class ResourceCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/RecipeLoadCondition.java:28: error: cannot find symbol
+    private static final ResourceConditionType<RecipeLoadCondition> TYPE = ResourceConditionType.create(ID, CODEC);
+                         ^
+  symbol:   class ResourceConditionType
+  location: class RecipeLoadCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/RecipeLoadCondition.java:35: error: cannot find symbol
+    public ResourceConditionType<?> getType() {
+           ^
+  symbol:   class ResourceConditionType
+  location: class RecipeLoadCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/StructureSpawnCondition.java:6: error: cannot find symbol
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+                                                     ^
+  symbol:   class ResourceCondition
+  location: package net.fabricmc.fabric.api.resource.conditions.v1
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/StructureSpawnCondition.java:7: error: cannot find symbol
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+                                                     ^
+  symbol:   class ResourceConditionType
+  location: package net.fabricmc.fabric.api.resource.conditions.v1
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/StructureSpawnCondition.java:13: error: cannot find symbol
+public record StructureSpawnCondition() implements ResourceCondition {
+                                                   ^
+  symbol: class ResourceCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/StructureSpawnCondition.java:19: error: cannot find symbol
+    private static final ResourceConditionType<StructureSpawnCondition> TYPE = ResourceConditionType.create(ID, CODEC);
+                         ^
+  symbol:   class ResourceConditionType
+  location: class StructureSpawnCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/StructureSpawnCondition.java:26: error: cannot find symbol
+    public ResourceConditionType<?> getType() {
+           ^
+  symbol:   class ResourceConditionType
+  location: class StructureSpawnCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/WarmMilkItem.java:30: error: cannot find symbol
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+                                                 ^
+  symbol:   class TooltipContext
+  location: class WarmMilkItem
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/EggnogBucketItem.java:31: error: cannot find symbol
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+                                                 ^
+  symbol:   class TooltipContext
+  location: class EggnogBucketItem
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/HotCocoaBucketItem.java:35: error: cannot find symbol
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+                                                 ^
+  symbol:   class TooltipContext
+  location: class HotCocoaBucketItem
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/ChristmasHatItem.java:13: error: cannot find symbol
+import software.bernie.geckolib.animatable.client.GeoRenderProvider;
+                                                 ^
+  symbol:   class GeoRenderProvider
+  location: package software.bernie.geckolib.animatable.client
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/ChristmasHatItem.java:14: error: package software.bernie.geckolib.animatable.instance does not exist
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+                                                   ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/ChristmasHatItem.java:15: error: package software.bernie.geckolib.animation does not exist
+import software.bernie.geckolib.animation.AnimatableManager;
+                                         ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/ChristmasHatItem.java:21: error: cannot find symbol
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+                  ^
+  symbol:   class AnimatableInstanceCache
+  location: class ChristmasHatItem
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/ChristmasHatItem.java:28: error: cannot find symbol
+    public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+                                           ^
+  symbol:   class GeoRenderProvider
+  location: class ChristmasHatItem
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/ChristmasHatItem.java:41: error: package AnimatableManager does not exist
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+                                                     ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/ChristmasHatItem.java:45: error: cannot find symbol
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+           ^
+  symbol:   class AnimatableInstanceCache
+  location: class ChristmasHatItem
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/EggnogItem.java:31: error: cannot find symbol
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+                                                 ^
+  symbol:   class TooltipContext
+  location: class EggnogItem
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/GiftBoxItem.java:4: error: package net.minecraft.core.component does not exist
+import net.minecraft.core.component.DataComponents;
+                                   ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/GiftBoxItem.java:23: error: cannot find symbol
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+                                                 ^
+  symbol:   class TooltipContext
+  location: class GiftBoxItem
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/item/HotCocoaItem.java:29: error: cannot find symbol
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+                                                 ^
+  symbol:   class TooltipContext
+  location: class HotCocoaItem
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:33: error: cannot find symbol
+import net.minecraft.world.level.pathfinder.PathType;
+                                           ^
+  symbol:   class PathType
+  location: package net.minecraft.world.level.pathfinder
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:37: error: package software.bernie.geckolib.animatable.instance does not exist
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+                                                   ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:39: error: package software.bernie.geckolib.animation does not exist
+import software.bernie.geckolib.animation.AnimationState;
+                                         ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:55: error: cannot find symbol
+    protected static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.gingerbread_man.idle");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:56: error: cannot find symbol
+    protected static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.gingerbread_man.walk");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:57: error: cannot find symbol
+    protected static final RawAnimation WALK_ITEM = RawAnimation.begin().thenLoop("animation.gingerbread_man.walk_item");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:58: error: cannot find symbol
+    protected static final RawAnimation ATTACK = RawAnimation.begin().then("animation.gingerbread_man.attack", Animation.LoopType.PLAY_ONCE);
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:59: error: cannot find symbol
+    protected static final RawAnimation ATTACK2 = RawAnimation.begin().thenPlay("animation.gingerbread_man.attack2");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:60: error: cannot find symbol
+    protected static final RawAnimation DIE = RawAnimation.begin().thenPlayAndHold("animation.gingerbread_man.die");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:61: error: cannot find symbol
+    protected static final RawAnimation SIT = RawAnimation.begin().thenLoop("animation.gingerbread_man.sit");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:63: error: cannot find symbol
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+                  ^
+  symbol:   class AnimatableInstanceCache
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:73: error: cannot find symbol
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+                                                      ^
+  symbol:   class Builder
+  location: class SynchedEntityData
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:289: error: package AnimatableManager does not exist
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
+                                                     ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:294: error: type AnimationState does not take parameters
+    private PlayState attackPredicate(AnimationState<?> event) {
+                                                    ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:294: error: cannot find symbol
+    private PlayState attackPredicate(AnimationState<?> event) {
+            ^
+  symbol:   class PlayState
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:307: error: type AnimationState does not take parameters
+    private <E extends GingerbreadMan> PlayState predicate(final AnimationState<E> event) {
+                                                                               ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:307: error: cannot find symbol
+    private <E extends GingerbreadMan> PlayState predicate(final AnimationState<E> event) {
+                                       ^
+  symbol:   class PlayState
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:324: error: cannot find symbol
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+           ^
+  symbol:   class AnimatableInstanceCache
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:38: error: package software.bernie.geckolib.animation does not exist
+import software.bernie.geckolib.animation.*;
+^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/CopyOwnerBreakGoal.java:6: error: package net.minecraft.core.component does not exist
+import net.minecraft.core.component.DataComponents;
+                                   ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/CopyOwnerBreakGoal.java:22: error: cannot find symbol
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+                                           ^
+  symbol:   class ItemEnchantments
+  location: package net.minecraft.world.item.enchantment
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/CopyOwnerBreakGoal.java:38: error: cannot find symbol
+import static net.minecraft.world.entity.LivingEntity.getSlotForHand;
+^
+  symbol:   static getSlotForHand
+  location: class LivingEntity
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:13: error: package net.minecraft.core.component does not exist
+import net.minecraft.core.component.DataComponents;
+                                   ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:24: error: package net.minecraft.world.item.component does not exist
+import net.minecraft.world.item.component.ItemContainerContents;
+                                         ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/GiftBoxBlock.java:216: error: cannot find symbol
+    public void appendHoverText(ItemStack itemStack, Item.TooltipContext tooltipContext, List<Component> list, TooltipFlag tooltipFlag) {
+                                                         ^
+  symbol:   class TooltipContext
+  location: class Item
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/EggnogCauldronBlock.java:15: error: cannot find symbol
+import net.minecraft.world.ItemInteractionResult;
+                          ^
+  symbol:   class ItemInteractionResult
+  location: package net.minecraft.world
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/EggnogCauldronBlock.java:38: error: cannot find symbol
+    public EggnogCauldronBlock(Properties properties, CauldronInteraction.InteractionMap interactionMap) {
+                                                                         ^
+  symbol:   class InteractionMap
+  location: interface CauldronInteraction
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/EggnogCauldronBlock.java:94: error: cannot find symbol
+    protected @NotNull ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+                       ^
+  symbol:   class ItemInteractionResult
+  location: class EggnogCauldronBlock
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/HotCocoaCauldronBlock.java:16: error: cannot find symbol
+import net.minecraft.world.ItemInteractionResult;
+                          ^
+  symbol:   class ItemInteractionResult
+  location: package net.minecraft.world
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/HotCocoaCauldronBlock.java:39: error: cannot find symbol
+    public HotCocoaCauldronBlock(Properties properties, CauldronInteraction.InteractionMap interactionMap) {
+                                                                           ^
+  symbol:   class InteractionMap
+  location: interface CauldronInteraction
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/HotCocoaCauldronBlock.java:111: error: cannot find symbol
+    protected @NotNull ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+                       ^
+  symbol:   class ItemInteractionResult
+  location: class HotCocoaCauldronBlock
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/MilkCauldronBlock.java:16: error: cannot find symbol
+import net.minecraft.world.ItemInteractionResult;
+                          ^
+  symbol:   class ItemInteractionResult
+  location: package net.minecraft.world
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/MilkCauldronBlock.java:40: error: cannot find symbol
+    public MilkCauldronBlock(Properties properties, CauldronInteraction.InteractionMap interactionMap) {
+                                                                       ^
+  symbol:   class InteractionMap
+  location: interface CauldronInteraction
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/block/MilkCauldronBlock.java:98: error: cannot find symbol
+    protected @NotNull ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+                       ^
+  symbol:   class ItemInteractionResult
+  location: class MilkCauldronBlock
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGPotions.java:3: error: cannot find symbol
+import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
+                                       ^
+  symbol:   class FabricBrewingRecipeRegistryBuilder
+  location: package net.fabricmc.fabric.api.registry
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGCreativeTabs.java:7: error: package net.minecraft.core.component does not exist
+import net.minecraft.core.component.DataComponents;
+                                   ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGCreativeTabs.java:11: error: package net.minecraft.world.item.component does not exist
+import net.minecraft.world.item.component.DyedItemColor;
+                                         ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:6: error: package net.minecraft.core.component does not exist
+import net.minecraft.core.component.DataComponents;
+                                   ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGItems.java:13: error: package net.minecraft.world.item.component does not exist
+import net.minecraft.world.item.component.ItemContainerContents;
+                                         ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGConditions.java:5: error: cannot find symbol
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+                                                     ^
+  symbol:   class ResourceConditionType
+  location: package net.fabricmc.fabric.api.resource.conditions.v1
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGConditions.java:10: error: cannot find symbol
+    public static final ResourceConditionType<RecipeLoadCondition> BLOCKS = ResourceConditionType.create(BLOCKS_ENABLED, RecipeLoadCondition.CODEC);
+                        ^
+  symbol:   class ResourceConditionType
+  location: class SGConditions
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/SeasonsGreetingsClient.java:22: error: package net.minecraft.core.component does not exist
+import net.minecraft.core.component.DataComponents;
+                                   ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/SeasonsGreetingsClient.java:26: error: package net.minecraft.world.item.component does not exist
+import net.minecraft.world.item.component.DyedItemColor;
+                                         ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/SeasonsGreetingsClient.java:28: error: cannot find symbol
+import software.bernie.geckolib.util.Color;
+                                    ^
+  symbol:   class Color
+  location: package software.bernie.geckolib.util
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/model/GingerbreadManModel.java:8: error: package software.bernie.geckolib.animation does not exist
+import software.bernie.geckolib.animation.AnimationState;
+                                         ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/model/GingerbreadManModel.java:35: error: cannot find symbol
+    public void setCustomAnimations(GingerbreadMan gingerbreadMan, long instanceId, AnimationState<GingerbreadMan> animationState) {
+                                                                                    ^
+  symbol:   class AnimationState
+  location: class GingerbreadManModel
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/model/ChristmasHatModel.java:9: error: package software.bernie.geckolib.animation does not exist
+import software.bernie.geckolib.animation.AnimationState;
+                                         ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/model/ChristmasHatModel.java:32: error: cannot find symbol
+    public void setCustomAnimations(ChristmasHatItem animatable, long instanceId, AnimationState<ChristmasHatItem> animationState) {
+                                                                                  ^
+  symbol:   class AnimationState
+  location: class ChristmasHatModel
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/layers/ChristmasHatOverlay.java:14: error: cannot find symbol
+import software.bernie.geckolib.util.Color;
+                                    ^
+  symbol:   class Color
+  location: package software.bernie.geckolib.util
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/ChristmasHatRenderer.java:9: error: package software.bernie.geckolib.renderer.specialty does not exist
+import software.bernie.geckolib.renderer.specialty.DyeableGeoArmorRenderer;
+                                                  ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/ChristmasHatRenderer.java:10: error: cannot find symbol
+import software.bernie.geckolib.util.Color;
+                                    ^
+  symbol:   class Color
+  location: package software.bernie.geckolib.util
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/ChristmasHatRenderer.java:12: error: cannot find symbol
+public class ChristmasHatRenderer extends DyeableGeoArmorRenderer<ChristmasHatItem> {
+                                          ^
+  symbol: class DyeableGeoArmorRenderer
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/ChristmasHatRenderer.java:25: error: cannot find symbol
+    protected @NotNull Color getColorForBone(GeoBone bone) {
+                       ^
+  symbol:   class Color
+  location: class ChristmasHatRenderer
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/event/CauldronUseEvent.java:10: error: cannot find symbol
+import net.minecraft.world.ItemInteractionResult;
+                          ^
+  symbol:   class ItemInteractionResult
+  location: package net.minecraft.world
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/LivingEntityMixin.java:28: error: incompatible types: Holder<MobEffect> cannot be converted to MobEffect
+        if (entity.hasEffect(SGEffects.COZY)) {
+                                      ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/AbstractCauldronBlockMixin.java:48: error: cannot find symbol
+                cir.setReturnValue(ItemInteractionResult.sidedSuccess(level.isClientSide));
+                                   ^
+  symbol:   variable ItemInteractionResult
+  location: class AbstractCauldronBlockMixin
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:199: error: incompatible types: ServerLevel cannot be converted to DamageSource
+        super.dropCustomDeathLoot(serverLevel, damageSource, bl);
+                                  ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:222: error: cannot find symbol
+                itemStack.hurtAndBreak(1, player, getSlotForHand(interactionHand));
+                                                  ^
+  symbol:   method getSlotForHand(InteractionHand)
+  location: class SnowGolemMixin
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:234: error: cannot find symbol
+        DyeColor dyeColor = getDyeColor(snowGolem.getItemBySlot(EquipmentSlot.BODY));
+                                                                             ^
+  symbol:   variable BODY
+  location: class EquipmentSlot
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:252: error: cannot find symbol
+                        itemStack.hurtAndBreak(1, player, getSlotForHand(interactionHand));
+                                                          ^
+  symbol:   method getSlotForHand(InteractionHand)
+  location: class SnowGolemMixin
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:264: error: cannot find symbol
+                if (itemStack.is(ItemTags.WOOL_CARPETS) && snowGolem.getItemBySlot(EquipmentSlot.BODY).isEmpty()) {
+                                                                                                ^
+  symbol:   variable BODY
+  location: class EquipmentSlot
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:265: error: cannot find symbol
+                    snowGolem.setItemSlot(EquipmentSlot.BODY, itemStack.copyWithCount(1));
+                                                       ^
+  symbol:   variable BODY
+  location: class EquipmentSlot
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/mixin/SnowGolemMixin.java:324: error: cannot find symbol
+                        snowGolem.setItemSlot(EquipmentSlot.BODY, ItemStack.EMPTY);
+                                                           ^
+  symbol:   variable BODY
+  location: class EquipmentSlot
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/StringLightsRecipe.java:17: error: StringLightsRecipe is not abstract and does not override abstract method assemble(CraftingContainer,RegistryAccess) in Recipe
+public class StringLightsRecipe extends CustomRecipe {
+       ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/StringLightsRecipe.java:20: error: constructor CustomRecipe in class CustomRecipe cannot be applied to given types;
+        super(craftingBookCategory);
+        ^
+  required: ResourceLocation,CraftingBookCategory
+  found:    CraftingBookCategory
+  reason: actual and formal argument lists differ in length
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/StringLightsRecipe.java:36: error: cannot find symbol
+                if (!itemIds.add(ResourceLocation.parse(stack.getItem().toString()))) {
+                                                 ^
+  symbol:   method parse(String)
+  location: class ResourceLocation
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/crafting/StringLightsRecipe.java:45: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGMenus.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+100 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 4s
+2 actionable tasks: 2 executed

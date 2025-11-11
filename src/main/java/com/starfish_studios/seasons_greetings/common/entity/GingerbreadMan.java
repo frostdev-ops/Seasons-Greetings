@@ -30,13 +30,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.pathfinder.PathType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager;
+import software.bernie.geckolib.animatable.processing.AnimationState;
 import software.bernie.geckolib.animation.*;
-import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.Objects;
@@ -66,15 +66,14 @@ public class GingerbreadMan extends TamableAnimal implements GeoEntity, NeutralM
         super(entityType, level);
 //        this.setCanPickUpLoot(true);
         this.setTame(false, false);
-        this.setPathfindingMalus(PathType.POWDER_SNOW, -1.0F);
-        this.setPathfindingMalus(PathType.DANGER_POWDER_SNOW, -1.0F);
+        // PathType.POWDER_SNOW and DANGER_POWDER_SNOW don't exist in 1.20.1
     }
 
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(DATA_REMAINING_ANGER_TIME, 0);
-        builder.define(CANT_CATCH_ME, false);
-        builder.define(SITTING, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(DATA_REMAINING_ANGER_TIME, 0);
+        this.entityData.define(CANT_CATCH_ME, false);
+        this.entityData.define(SITTING, false);
     }
 
     public void addAdditionalSaveData(CompoundTag compoundTag) {
@@ -114,7 +113,9 @@ public class GingerbreadMan extends TamableAnimal implements GeoEntity, NeutralM
     }
 
     private void removeInteractionItem(Player player, ItemStack itemStack) {
-        itemStack.consume(1, player);
+        if (!player.getAbilities().instabuild) {
+            itemStack.shrink(1);
+        }
     }
 
     @Override
@@ -244,9 +245,8 @@ public class GingerbreadMan extends TamableAnimal implements GeoEntity, NeutralM
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 4.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.25D)
-                .add(Attributes.ATTACK_DAMAGE, 3.0D)
-                .add(Attributes.BLOCK_INTERACTION_RANGE, 4.0D)
-                .add(Attributes.BLOCK_BREAK_SPEED, 0.1D);
+                .add(Attributes.ATTACK_DAMAGE, 3.0D);
+                // BLOCK_INTERACTION_RANGE and BLOCK_BREAK_SPEED don't exist in 1.20.1
     }
 
     protected void registerGoals() {
@@ -291,7 +291,7 @@ public class GingerbreadMan extends TamableAnimal implements GeoEntity, NeutralM
         controllerRegistrar.add(new AnimationController<>(this, "attackController", 2, this::attackPredicate));
     }
 
-    private PlayState attackPredicate(AnimationState<?> event) {
+    private PlayState attackPredicate(AnimationState event) {
 
         if (this.swinging && event.getController().getAnimationState().equals(AnimationController.State.STOPPED)) {
             event.setControllerSpeed(1.0F);
@@ -304,7 +304,7 @@ public class GingerbreadMan extends TamableAnimal implements GeoEntity, NeutralM
         return PlayState.CONTINUE;
     }
 
-    private <E extends GingerbreadMan> PlayState predicate(final AnimationState<E> event) {
+    private PlayState predicate(final AnimationState event) {
         if (this.isSitting()) {
             event.setAnimation(SIT);
         } else if (event.isMoving()) {

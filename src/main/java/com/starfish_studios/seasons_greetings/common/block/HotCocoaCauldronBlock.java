@@ -1,6 +1,5 @@
 package com.starfish_studios.seasons_greetings.common.block;
 
-import com.mojang.serialization.MapCodec;
 import com.starfish_studios.seasons_greetings.SGConfig;
 import com.starfish_studios.seasons_greetings.registry.*;
 import net.fabricmc.fabric.api.block.BlockPickInteractionAware;
@@ -13,7 +12,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -31,18 +29,9 @@ import org.jetbrains.annotations.NotNull;
 
 public class HotCocoaCauldronBlock extends AbstractCauldronBlock implements BlockPickInteractionAware {
 
-    @Override
-    protected MapCodec<? extends AbstractCauldronBlock> codec() {
-        return null;
-    }
-
-    public HotCocoaCauldronBlock(Properties properties, CauldronInteraction.InteractionMap interactionMap) {
-        super(properties, interactionMap);
-        this.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3);
-    }
-
-    protected @NotNull InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
-        return InteractionResult.PASS;
+    public HotCocoaCauldronBlock(Properties properties) {
+        super(properties, CauldronInteraction.WATER);
+        this.registerDefaultState(this.stateDefinition.any().setValue(LayeredCauldronBlock.LEVEL, 3));
     }
 
     @Override
@@ -108,7 +97,10 @@ public class HotCocoaCauldronBlock extends AbstractCauldronBlock implements Bloc
         }
     }
 
-    protected @NotNull ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+    @Override
+    public @NotNull InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        ItemStack itemStack = player.getItemInHand(interactionHand);
+
         if (itemStack.is(Items.BUCKET) && !level.getBlockState(blockPos.below()).is(SGTags.SGBlockTags.HEAT_SOURCES)
         || itemStack.is(Items.GLASS_BOTTLE) && !level.getBlockState(blockPos.below()).is(SGTags.SGBlockTags.HEAT_SOURCES)
         ) {
@@ -121,9 +113,10 @@ public class HotCocoaCauldronBlock extends AbstractCauldronBlock implements Bloc
             else if (SGConfig.calmerWarnings) {
                 player.displayClientMessage(Component.translatable("block.seasons_greetings.hot_cocoa_cauldron.too_cold"), true);
             } else {
-                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                return InteractionResult.PASS;
             }
             player.swing(interactionHand);
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
 
@@ -131,7 +124,7 @@ public class HotCocoaCauldronBlock extends AbstractCauldronBlock implements Bloc
             giveItem(player, itemStack, new ItemStack(SGItems.HOT_COCOA_BUCKET));
             level.setBlockAndUpdate(blockPos, Blocks.CAULDRON.defaultBlockState());
             player.playSound(SoundEvents.BUCKET_FILL, 1.0F, 1.0F);
-            return ItemInteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
         if (itemStack.is(Items.GLASS_BOTTLE) && level.getBlockState(blockPos.below()).is(SGTags.SGBlockTags.HEAT_SOURCES)) {
@@ -139,12 +132,12 @@ public class HotCocoaCauldronBlock extends AbstractCauldronBlock implements Bloc
                 level.setBlockAndUpdate(blockPos, Blocks.CAULDRON.defaultBlockState());
                 giveItem(player, itemStack, new ItemStack(SGItems.HOT_COCOA));
                 player.playSound(SoundEvents.BOTTLE_FILL, 1.0F, 1.0F);
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.sidedSuccess(level.isClientSide);
             } else if (blockState.getValue(LayeredCauldronBlock.LEVEL) > 1) {
                 level.setBlockAndUpdate(blockPos, blockState.setValue(LayeredCauldronBlock.LEVEL, blockState.getValue(LayeredCauldronBlock.LEVEL) - 1));
                 giveItem(player, itemStack, new ItemStack(SGItems.HOT_COCOA));
                 player.playSound(SoundEvents.BOTTLE_FILL, 1.0F, 1.0F);
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.sidedSuccess(level.isClientSide);
             }
         }
 
@@ -153,13 +146,13 @@ public class HotCocoaCauldronBlock extends AbstractCauldronBlock implements Bloc
                 level.setBlockAndUpdate(blockPos, blockState.setValue(LayeredCauldronBlock.LEVEL, blockState.getValue(LayeredCauldronBlock.LEVEL) + 1));
                 giveItem(player, itemStack, new ItemStack(Items.GLASS_BOTTLE));
                 player.playSound(SoundEvents.BOTTLE_EMPTY, 1.0F, 1.0F);
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.sidedSuccess(level.isClientSide);
             }
         }
 
 
 
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.PASS;
     }
 
     @Override

@@ -3,7 +3,6 @@ package com.starfish_studios.seasons_greetings.common.entity;
 import com.starfish_studios.seasons_greetings.SGConfig;
 import com.starfish_studios.seasons_greetings.registry.SGTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -18,8 +17,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TieredItem;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -34,8 +33,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.*;
-
-import static net.minecraft.world.entity.LivingEntity.getSlotForHand;
 
 public class CopyOwnerBreakGoal extends Goal {
     private static final Logger LOGGER = LogManager.getLogger("SeasonsGreetings");
@@ -264,7 +261,7 @@ public class CopyOwnerBreakGoal extends Goal {
     private void damageGingerbreadManTool() {
         ItemStack mainHandItem = gingerbreadMan.getItemBySlot(EquipmentSlot.MAINHAND);
         if (!mainHandItem.isEmpty() && mainHandItem.getItem() instanceof TieredItem) {
-            mainHandItem.hurtAndBreak(1, gingerbreadMan, getSlotForHand(InteractionHand.MAIN_HAND));
+            mainHandItem.hurtAndBreak(1, gingerbreadMan, (entity) -> entity.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY));
         }
     }
 
@@ -297,15 +294,12 @@ public class CopyOwnerBreakGoal extends Goal {
     private float getDigSpeedLikePlayer(BlockState state) {
         ItemStack mainHandItem = gingerbreadMan.getItemBySlot(EquipmentSlot.MAINHAND);
         float destroySpeed = mainHandItem.getDestroySpeed(state);
-        ServerLevel level = (ServerLevel) gingerbreadMan.level();
 
         boolean correctTool = isCorrectToolForBlock(state);
         if (correctTool && destroySpeed > 1.0F) {
-
-            ItemEnchantments enchantments = mainHandItem.get(DataComponents.ENCHANTMENTS);
-            if (!(enchantments == null)
-                    && enchantments.getLevel(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.EFFICIENCY)) > 0) {
-                destroySpeed += (enchantments.getLevel(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.EFFICIENCY)) * enchantments.getLevel(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.EFFICIENCY)) + 1);
+            int efficiencyLevel = EnchantmentHelper.getLevel(Enchantments.BLOCK_EFFICIENCY, mainHandItem);
+            if (efficiencyLevel > 0) {
+                destroySpeed += (efficiencyLevel * efficiencyLevel + 1);
             }
         } else if (!correctTool) {
             destroySpeed = 0.2F;
@@ -320,11 +314,9 @@ public class CopyOwnerBreakGoal extends Goal {
 
         boolean correctTool = isCorrectToolForPlayerItem(mainHandItem, state);
         if (correctTool && destroySpeed > 1.0F) {
-
-            ItemEnchantments enchantments = mainHandItem.get(DataComponents.ENCHANTMENTS);
-            if (!(enchantments == null)
-                    && enchantments.getLevel(player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.EFFICIENCY)) > 0) {
-                destroySpeed += (enchantments.getLevel(player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.EFFICIENCY)) * enchantments.getLevel(player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.EFFICIENCY)) + 1);
+            int efficiencyLevel = EnchantmentHelper.getLevel(Enchantments.BLOCK_EFFICIENCY, mainHandItem);
+            if (efficiencyLevel > 0) {
+                destroySpeed += (efficiencyLevel * efficiencyLevel + 1);
             }
         } else if (!correctTool) {
             destroySpeed = 0.2F;

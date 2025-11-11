@@ -1,0 +1,178 @@
+
+> Configure project :
+Fabric Loom: 1.8.13
+
+> Task :clean
+
+> Task :compileJava FAILED
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/RecipeLoadCondition.java:8: error: cannot find symbol
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+                                                     ^
+  symbol:   class ResourceCondition
+  location: package net.fabricmc.fabric.api.resource.conditions.v1
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/RecipeLoadCondition.java:9: error: cannot find symbol
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+                                                     ^
+  symbol:   class ResourceConditionType
+  location: package net.fabricmc.fabric.api.resource.conditions.v1
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/RecipeLoadCondition.java:18: error: cannot find symbol
+public record RecipeLoadCondition(String configValue) implements ResourceCondition {
+                                                                 ^
+  symbol: class ResourceCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/RecipeLoadCondition.java:26: error: cannot find symbol
+    private static final ResourceConditionType<RecipeLoadCondition> TYPE = ResourceConditionType.create(ID, CODEC);
+                         ^
+  symbol:   class ResourceConditionType
+  location: class RecipeLoadCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/RecipeLoadCondition.java:33: error: cannot find symbol
+    public ResourceConditionType<?> getType() {
+           ^
+  symbol:   class ResourceConditionType
+  location: class RecipeLoadCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/StructureSpawnCondition.java:6: error: cannot find symbol
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+                                                     ^
+  symbol:   class ResourceCondition
+  location: package net.fabricmc.fabric.api.resource.conditions.v1
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/StructureSpawnCondition.java:7: error: cannot find symbol
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+                                                     ^
+  symbol:   class ResourceConditionType
+  location: package net.fabricmc.fabric.api.resource.conditions.v1
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/StructureSpawnCondition.java:11: error: cannot find symbol
+public record StructureSpawnCondition() implements ResourceCondition {
+                                                   ^
+  symbol: class ResourceCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/StructureSpawnCondition.java:17: error: cannot find symbol
+    private static final ResourceConditionType<StructureSpawnCondition> TYPE = ResourceConditionType.create(ID, CODEC);
+                         ^
+  symbol:   class ResourceConditionType
+  location: class StructureSpawnCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/conditions/StructureSpawnCondition.java:24: error: cannot find symbol
+    public ResourceConditionType<?> getType() {
+           ^
+  symbol:   class ResourceConditionType
+  location: class StructureSpawnCondition
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:36: error: package software.bernie.geckolib.animatable.instance does not exist
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+                                                   ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:38: error: package software.bernie.geckolib.animation does not exist
+import software.bernie.geckolib.animation.AnimationState;
+                                         ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:54: error: cannot find symbol
+    protected static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.gingerbread_man.idle");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:55: error: cannot find symbol
+    protected static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.gingerbread_man.walk");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:56: error: cannot find symbol
+    protected static final RawAnimation WALK_ITEM = RawAnimation.begin().thenLoop("animation.gingerbread_man.walk_item");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:57: error: cannot find symbol
+    protected static final RawAnimation ATTACK = RawAnimation.begin().then("animation.gingerbread_man.attack", Animation.LoopType.PLAY_ONCE);
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:58: error: cannot find symbol
+    protected static final RawAnimation ATTACK2 = RawAnimation.begin().thenPlay("animation.gingerbread_man.attack2");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:59: error: cannot find symbol
+    protected static final RawAnimation DIE = RawAnimation.begin().thenPlayAndHold("animation.gingerbread_man.die");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:60: error: cannot find symbol
+    protected static final RawAnimation SIT = RawAnimation.begin().thenLoop("animation.gingerbread_man.sit");
+                           ^
+  symbol:   class RawAnimation
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:62: error: cannot find symbol
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+                  ^
+  symbol:   class AnimatableInstanceCache
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:288: error: package AnimatableManager does not exist
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
+                                                     ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:293: error: cannot find symbol
+    private PlayState attackPredicate(AnimationState event) {
+            ^
+  symbol:   class PlayState
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:306: error: cannot find symbol
+    private PlayState predicate(final AnimationState event) {
+            ^
+  symbol:   class PlayState
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:323: error: cannot find symbol
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+           ^
+  symbol:   class AnimatableInstanceCache
+  location: class GingerbreadMan
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/common/entity/GingerbreadMan.java:37: error: package software.bernie.geckolib.animation does not exist
+import software.bernie.geckolib.animation.*;
+^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGPotions.java:3: error: cannot find symbol
+import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
+                                       ^
+  symbol:   class FabricBrewingRecipeRegistryBuilder
+  location: package net.fabricmc.fabric.api.registry
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGConditions.java:5: error: cannot find symbol
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+                                                     ^
+  symbol:   class ResourceConditionType
+  location: package net.fabricmc.fabric.api.resource.conditions.v1
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/registry/SGConditions.java:10: error: cannot find symbol
+    public static final ResourceConditionType<RecipeLoadCondition> BLOCKS = ResourceConditionType.create(BLOCKS_ENABLED, RecipeLoadCondition.CODEC);
+                        ^
+  symbol:   class ResourceConditionType
+  location: class SGConditions
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/SeasonsGreetingsClient.java:28: error: cannot find symbol
+import software.bernie.geckolib.util.Color;
+                                    ^
+  symbol:   class Color
+  location: package software.bernie.geckolib.util
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/layers/ChristmasHatOverlay.java:14: error: cannot find symbol
+import software.bernie.geckolib.util.Color;
+                                    ^
+  symbol:   class Color
+  location: package software.bernie.geckolib.util
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/ChristmasHatRenderer.java:9: error: package software.bernie.geckolib.renderer.specialty does not exist
+import software.bernie.geckolib.renderer.specialty.DyeableGeoArmorRenderer;
+                                                  ^
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/ChristmasHatRenderer.java:10: error: cannot find symbol
+import software.bernie.geckolib.util.Color;
+                                    ^
+  symbol:   class Color
+  location: package software.bernie.geckolib.util
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/ChristmasHatRenderer.java:12: error: cannot find symbol
+public class ChristmasHatRenderer extends DyeableGeoArmorRenderer<ChristmasHatItem> {
+                                          ^
+  symbol: class DyeableGeoArmorRenderer
+/run/media/james/Dongus/create/Seasons-Greetings/src/main/java/com/starfish_studios/seasons_greetings/client/renderer/ChristmasHatRenderer.java:25: error: cannot find symbol
+    protected @NotNull Color getColorForBone(GeoBone bone) {
+                       ^
+  symbol:   class Color
+  location: class ChristmasHatRenderer
+34 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 718ms
+2 actionable tasks: 2 executed

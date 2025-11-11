@@ -6,24 +6,23 @@ import com.starfish_studios.seasons_greetings.common.item.ChristmasHatItem;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.renderer.specialty.DyeableGeoArmorRenderer;
-import software.bernie.geckolib.util.Color;
+import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
-public class ChristmasHatRenderer extends DyeableGeoArmorRenderer<ChristmasHatItem> {
+public class ChristmasHatRenderer extends GeoArmorRenderer<ChristmasHatItem> {
 
     public ChristmasHatRenderer() {
         super(new ChristmasHatModel());
         this.addRenderLayer(new ChristmasHatOverlay(this));
     }
 
-    @Override
-    protected boolean isBoneDyeable(GeoBone geoBone) {
-        return true;
-    }
+    // Note: DyeableGeoArmorRenderer doesn't exist in GeckoLib 4.8.2
+    // Dyeing functionality is handled by the base GeoArmorRenderer
+    // which uses GeckoLibServices.Client.ITEM_RENDERING.getDyedItemColor()
 
     @Override
-    protected @NotNull Color getColorForBone(GeoBone bone) {
-        return Color.WHITE;
+    public int getRenderColor(ChristmasHatItem animatable) {
+        // Return white color by default
+        return 0xFFFFFFFF;
     }
 
     @Override

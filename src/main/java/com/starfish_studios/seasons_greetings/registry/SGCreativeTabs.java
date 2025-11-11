@@ -4,11 +4,10 @@ import com.starfish_studios.seasons_greetings.SGConfig;
 import com.starfish_studios.seasons_greetings.SeasonsGreetings;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.DyedItemColor;
 
 import static com.starfish_studios.seasons_greetings.registry.SGItems.*;
 
@@ -16,7 +15,8 @@ public class SGCreativeTabs {
     @SuppressWarnings("unused")
     public static final CreativeModeTab SEASONS_GREETINGS_TAB = register("item_group", FabricItemGroup.builder().icon(FRUITCAKE::getDefaultInstance).title(Component.translatable("itemGroup.seasonsgreetings.tab")).displayItems((featureFlagSet, output) -> {
         ItemStack stack = new ItemStack(CHRISTMAS_HAT);
-        stack.set(DataComponents.DYED_COLOR, new DyedItemColor(0xA06540, false));
+        CompoundTag display = stack.getOrCreateTagElement("display");
+        display.putInt("color", 0xA06540);
 
         output.accept(stack);
 
